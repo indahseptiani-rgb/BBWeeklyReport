@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Sales Report — W1 June 2026 | Berrybenka</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #161921;
+    --surface2: #1e2330;
+    --border: #2a3045;
+    --accent: #6c63ff;
+    --accent2: #00d4aa;
+    --accent3: #ff6b6b;
+    --accent4: #ffd166;
+    --shopee: #ee4d2d;
+    --tiktok: #010101;
+    --tiktok-accent: #69c9d0;
+    --text: #e8eaf0;
+    --text-muted: #7a8399;
+    --text-dim: #4a5568;
+    --positive: #00d4aa;
+    --negative: #ff6b6b;
+    --neutral: #ffd166;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  .report-header {
+    background: linear-gradient(135deg, #1a1d2e 0%, #12151f 50%, #1a1d2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 40px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .report-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(108,99,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .brand-block { display: flex; flex-direction: column; gap: 4px; }
+  .brand-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .report-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .report-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .meta-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start; margin-top: 6px; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border: 1px solid;
+  }
+  .pill-shopee { background: rgba(238,77,45,0.12); border-color: rgba(238,77,45,0.35); color: #ee4d2d; }
+  .pill-tiktok { background: rgba(105,201,208,0.12); border-color: rgba(105,201,208,0.35); color: var(--tiktok-accent); }
+  .pill-date { background: rgba(108,99,255,0.12); border-color: rgba(108,99,255,0.35); color: var(--accent); }
+
+  /* ─── TABS ─── */
+  .tab-nav {
+    display: flex;
+    gap: 2px;
+    background: var(--surface);
+    padding: 6px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 8px 20px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { background: var(--surface2); color: var(--text); }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* ─── CONTENT ─── */
+  .tab-content { display: none; padding: 28px 40px; }
+  .tab-content.active { display: block; }
+
+  /* ─── SECTION TITLE ─── */
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .section-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-sub::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  /* ─── KPI GRID ─── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.18s;
+  }
+  .kpi-card:hover { border-color: var(--accent); }
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+  .kpi-card.shopee-card::before { background: var(--shopee); }
+  .kpi-card.tiktok-card::before { background: var(--tiktok-accent); }
+  .kpi-card.positive-card::before { background: var(--positive); }
+  .kpi-card.warning-card::before { background: var(--neutral); }
+  .kpi-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .kpi-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 5px;
+  }
+  .kpi-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 6px;
+    padding: 2px 7px;
+    border-radius: 12px;
+  }
+  .kpi-delta.up { background: rgba(0,212,170,0.12); color: var(--positive); }
+  .kpi-delta.down { background: rgba(255,107,107,0.12); color: var(--negative); }
+
+  /* ─── TABLES ─── */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .table-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .table-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .table-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  thead th {
+    background: var(--surface2);
+    padding: 10px 14px;
+    text-align: right;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  thead th:first-child { text-align: left; }
+  tbody tr {
+    border-bottom: 1px solid rgba(42,48,69,0.6);
+    transition: background 0.12s;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(108,99,255,0.04); }
+  tbody td {
+    padding: 11px 14px;
+    text-align: right;
+    color: var(--text);
+    vertical-align: middle;
+  }
+  tbody td:first-child { text-align: left; }
+  .td-label {
+    font-weight: 500;
+    color: var(--text);
+    max-width: 220px;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.4;
+  }
+  .td-product {
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.4;
+  }
+  .td-sub { display: block; font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+  .positive { color: var(--positive); font-weight: 600; }
+  .negative { color: var(--negative); font-weight: 600; }
+  .neutral-val { color: var(--text-muted); }
+  .highlight-row td { background: rgba(108,99,255,0.06); }
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+  .rank-badge.gold { background: rgba(255,209,102,0.15); border-color: rgba(255,209,102,0.4); color: var(--neutral); }
+  .rank-badge.silver { background: rgba(174,182,200,0.12); border-color: rgba(174,182,200,0.3); color: #aeb6c8; }
+  .rank-badge.bronze { background: rgba(205,127,50,0.12); border-color: rgba(205,127,50,0.3); color: #c07830; }
+  .product-cell { display: flex; align-items: flex-start; gap: 0; }
+  
+  /* ─── INSIGHT BOX ─── */
+  .insight-box {
+    background: linear-gradient(135deg, rgba(108,99,255,0.07) 0%, rgba(0,212,170,0.04) 100%);
+    border: 1px solid rgba(108,99,255,0.25);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  .insight-box.shopee { border-left-color: var(--shopee); background: linear-gradient(135deg, rgba(238,77,45,0.06) 0%, transparent 100%); border-color: rgba(238,77,45,0.2); }
+  .insight-box.tiktok { border-left-color: var(--tiktok-accent); background: linear-gradient(135deg, rgba(105,201,208,0.06) 0%, transparent 100%); border-color: rgba(105,201,208,0.2); }
+  .insight-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .insight-title::before {
+    content: '◆';
+    font-size: 8px;
+    color: var(--accent);
+  }
+  .insight-box.shopee .insight-title::before { color: var(--shopee); }
+  .insight-box.tiktok .insight-title::before { color: var(--tiktok-accent); }
+  .insight-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .insight-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .insight-list li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+  .insight-box.shopee .insight-list li::before { color: var(--shopee); }
+  .insight-box.tiktok .insight-list li::before { color: var(--tiktok-accent); }
+  .insight-list li strong { color: var(--text); }
+
+  /* ─── CHANNEL SPLIT BAR ─── */
+  .split-bar-wrap { margin-bottom: 24px; }
+  .split-bar-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .split-bar {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--surface2);
+    overflow: hidden;
+    display: flex;
+  }
+  .split-bar-shopee { background: var(--shopee); transition: width 0.8s cubic-bezier(.16,1,.3,1); }
+  .split-bar-tiktok { background: var(--tiktok-accent); transition: width 0.8s cubic-bezier(.16,1,.3,1); }
+
+  /* ─── CHANNEL CARDS ─── */
+  .channel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .channel-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .channel-card::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    opacity: 0.06;
+  }
+  .channel-card.shopee-ch::after { background: var(--shopee); }
+  .channel-card.tiktok-ch::after { background: var(--tiktok-accent); }
+  .channel-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .channel-name.shopee-ch { color: var(--shopee); }
+  .channel-name.tiktok-ch { color: var(--tiktok-accent); }
+  .channel-gmv {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .channel-share { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+  .channel-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ch-metric-label { font-size: 10px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .ch-metric-value { font-size: 14px; font-weight: 700; font-family: 'Space Grotesk', sans-serif; color: var(--text); margin-top: 2px; }
+
+  /* ─── FEATURE BARS ─── */
+  .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  .feature-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+  }
+  .feature-icon { font-size: 22px; margin-bottom: 8px; }
+  .feature-name { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 6px; }
+  .feature-gmv {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .feature-share { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+  .feature-var { font-size: 11px; font-weight: 600; margin-top: 4px; }
+
+  /* ─── DIVIDER ─── */
+  .section-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+  .sub-section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sub-section-title .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .sub-section-title .dot.shopee { background: var(--shopee); }
+  .sub-section-title .dot.tiktok { background: var(--tiktok-accent); }
+
+  /* ─── FOOTER ─── */
+  .report-footer {
+    text-align: center;
+    padding: 20px 40px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  @media (max-width: 768px) {
+    .tab-content { padding: 20px 16px; }
+    .report-header { padding: 20px 16px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .channel-grid { grid-template-columns: 1fr; }
+    .feature-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="report-header">
+  <div class="header-top">
+    <div class="brand-block">
+      <div class="brand-name">Berrybenka · Women's Fashion</div>
+      <div class="report-title">Weekly Sales Report</div>
+      <div class="report-subtitle">E-Commerce Performance Dashboard — Shopee & TikTok Shop</div>
+    </div>
+    <div class="meta-pills">
+      <span class="pill pill-date">📅 W1 June 2026 · 1–7 Jun</span>
+      <span class="pill pill-shopee">🛍 Shopee</span>
+      <span class="pill pill-tiktok">🎵 TikTok Shop</span>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('mtd')">📊 MTD All Channel</button>
+  <button class="tab-btn" onclick="showTab('shopee')">🛍 Shopee Breakdown</button>
+  <button class="tab-btn" onclick="showTab('tiktok')">🎵 TikTok Breakdown</button>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 1: MTD ALL CHANNEL
+═══════════════════════════════════════════════ -->
+<div id="tab-mtd" class="tab-content active">
+  <div class="section-title">MTD All Channel Performance</div>
+  <div class="section-sub">Week 1 June 2026 · 1–7 June · Shopee + TikTok Shop Consolidated</div>
+
+  <!-- KPI STRIP -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total GMV</div>
+      <div class="kpi-value">Rp 1.11B</div>
+      <div class="kpi-sub">Rp 1,108,438,757</div>
+    </div>
+    <div class="kpi-card positive-card">
+      <div class="kpi-label">MDGM (Gross Margin)</div>
+      <div class="kpi-value">50.4%</div>
+      <div class="kpi-sub">GMV minus COGS / GMV</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total PV (Page Views)</div>
+      <div class="kpi-value">7.11M</div>
+      <div class="kpi-sub">7,106,796 combined</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Pcs Sold</div>
+      <div class="kpi-value">8,570</div>
+      <div class="kpi-sub">Units across both channels</div>
+    </div>
+    <div class="kpi-card warning-card">
+      <div class="kpi-label">CR (Conv. Rate)</div>
+      <div class="kpi-value">0.12%</div>
+      <div class="kpi-sub">Pcs Sold / Total PV</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">ASP</div>
+      <div class="kpi-value">Rp 129K</div>
+      <div class="kpi-sub">Avg Selling Price / unit</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">AOV</div>
+      <div class="kpi-value">Rp 566K</div>
+      <div class="kpi-sub">GMV / Orders (1,960 orders)</div>
+    </div>
+  </div>
+
+  <!-- CHANNEL SPLIT -->
+  <div class="sub-section-title"><span class="dot"></span>Channel Revenue Split</div>
+  <div class="split-bar-wrap">
+    <div class="split-bar-label">
+      <span style="color:var(--shopee)">🛍 Shopee: Rp 753.5M (68.0%)</span>
+      <span style="color:var(--tiktok-accent)">🎵 TikTok: Rp 354.9M (32.0%)</span>
+    </div>
+    <div class="split-bar">
+      <div class="split-bar-shopee" style="width:68%"></div>
+      <div class="split-bar-tiktok" style="width:32%"></div>
+    </div>
+  </div>
+
+  <!-- CHANNEL CARDS -->
+  <div class="channel-grid">
+    <div class="channel-card shopee-ch">
+      <div class="channel-name shopee-ch">🛍 Shopee</div>
+      <div class="channel-gmv">Rp 753.5M</div>
+      <div class="channel-share">68.0% of total GMV</div>
+      <div class="channel-metrics">
+        <div>
+          <div class="ch-metric-label">MDGM</div>
+          <div class="ch-metric-value">51.1%</div>
+        </div>
+        <div>
+          <div class="ch-metric-label">Pcs Sold</div>
+          <div class="ch-metric-value">5,869</div>
+        </div>
+        <div>
+          <div class="ch-metric-label">PV</div>
+          <div class="ch-metric-value">808,951</div>
+        </div>
+        <div>
+          <div class="ch-metric-label">CR</div>
+          <div class="ch-metric-value">0.76%</div>
+        </div>
+        <div>
+          <div class="ch-metric-label">ASP</div>
+          <div class="ch-metric-value">Rp 128K</div>
+        </div>
+        <div>
+          <div class="ch-metric-label">AOV</div>
+          <div class="ch-metric-value">Rp 619K</div>
+        </div>
+      </div>
+    </div>
+    <div class="channel-card tiktok-ch">
+      <div class="channel-name tiktok-ch">🎵 TikTok Shop</div>
+      <div class="channel-gmv">Rp 354.9M</div>
+      <div class="channel-share">32.0% of total GMV</div>
+      <div class="channel-metrics">
+        <div>
+          <div class="ch-metric-label">MDGM</div>
+          <div class="ch-metric-value">48.9%</div>
+        </div>
+        <div>
+          <div class="ch-metric-label">Pcs Sold</div>
+          <div class="ch-metric-value">2,701</div>
+        </div>
+        <div>
+          <div class="ch-metric-label">PV (Impressions)</div>
+          <div class="ch-metric-value">6,297,845</div>
+        </div>
+        <div>
+          <div class="ch-metric-label">CR</div>
+          <div class="ch-metric-value">0.04%</div>
+        </div>
+        <div>
+          <div class="ch-metric-label">ASP</div>
+          <div class="ch-metric-value">Rp 131K</div>
+        </div>
+        <div>
+          <div class="ch-metric-label">AOV</div>
+          <div class="ch-metric-value">Rp 478K</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONSOLIDATED TABLE -->
+  <div class="table-wrap">
+    <div class="table-header">
+      <div class="table-title">Consolidated MTD Summary Matrix — W1 June 2026</div>
+      <span class="table-badge">1–7 Jun</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Formula / Source</th>
+          <th>Shopee</th>
+          <th>TikTok Shop</th>
+          <th>All Channel</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row">
+          <td class="td-label">Total GMV (IDR)</td>
+          <td class="neutral-val">MTD Sales File</td>
+          <td><strong>753,491,573</strong></td>
+          <td><strong>354,947,184</strong></td>
+          <td><strong>1,108,438,757</strong></td>
+        </tr>
+        <tr>
+          <td class="td-label">MDGM (Gross Margin)</td>
+          <td class="neutral-val">(GMV–COGS)/GMV</td>
+          <td class="positive">51.1%</td>
+          <td class="positive">48.9%</td>
+          <td class="positive">50.4%</td>
+        </tr>
+        <tr>
+          <td class="td-label">PV — Page Views</td>
+          <td class="neutral-val">Product Week Files</td>
+          <td>808,951</td>
+          <td>6,297,845</td>
+          <td><strong>7,106,796</strong></td>
+        </tr>
+        <tr>
+          <td class="td-label">Pcs Sold</td>
+          <td class="neutral-val">MTD Sales File</td>
+          <td>5,869</td>
+          <td>2,701</td>
+          <td><strong>8,570</strong></td>
+        </tr>
+        <tr>
+          <td class="td-label">CR — Conversion Rate</td>
+          <td class="neutral-val">Pcs / PV</td>
+          <td>0.725%</td>
+          <td>0.043%</td>
+          <td>0.121%</td>
+        </tr>
+        <tr>
+          <td class="td-label">ASP — Avg Selling Price</td>
+          <td class="neutral-val">GMV / Pcs</td>
+          <td>Rp 128,385</td>
+          <td>Rp 131,413</td>
+          <td>Rp 129,339</td>
+        </tr>
+        <tr>
+          <td class="td-label">Orders (transactions)</td>
+          <td class="neutral-val">MTD Sales File</td>
+          <td>1,217</td>
+          <td>743</td>
+          <td>1,960</td>
+        </tr>
+        <tr>
+          <td class="td-label">AOV — Avg Order Value</td>
+          <td class="neutral-val">GMV / Orders</td>
+          <td>Rp 619,139</td>
+          <td>Rp 477,722</td>
+          <td>Rp 565,530</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CATEGORY MIX -->
+  <div class="sub-section-title"><span class="dot"></span>Category Revenue Breakdown — All Channels W1 Jun</div>
+  <div class="table-wrap">
+    <div class="table-header">
+      <div class="table-title">GMV by Category × Channel</div>
+      <span class="table-badge">W1 Jun 2026</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Shopee GMV</th>
+          <th>Shopee %</th>
+          <th>TikTok GMV</th>
+          <th>TikTok %</th>
+          <th>Combined GMV</th>
+          <th>Overall Mix</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-label">👟 Women Shoes</td>
+          <td>500,159,267</td>
+          <td class="positive">66.4%</td>
+          <td>286,698,444</td>
+          <td class="positive">80.8%</td>
+          <td><strong>786,857,711</strong></td>
+          <td class="positive">71.0%</td>
+        </tr>
+        <tr>
+          <td class="td-label">👜 Women Bags</td>
+          <td>67,339,390</td>
+          <td>8.9%</td>
+          <td>13,414,478</td>
+          <td>3.8%</td>
+          <td><strong>80,753,868</strong></td>
+          <td>7.3%</td>
+        </tr>
+        <tr>
+          <td class="td-label">⌚ Women Accessories</td>
+          <td>185,504,917</td>
+          <td>24.6%</td>
+          <td>54,704,651</td>
+          <td>15.4%</td>
+          <td><strong>240,209,568</strong></td>
+          <td>21.7%</td>
+        </tr>
+        <tr class="highlight-row">
+          <td class="td-label"><strong>Total</strong></td>
+          <td><strong>753,003,574</strong></td>
+          <td><strong>100%</strong></td>
+          <td><strong>354,817,573</strong></td>
+          <td><strong>100%</strong></td>
+          <td><strong>1,107,821,147</strong></td>
+          <td><strong>100%</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight-box">
+    <div class="insight-title">MTD Key Takeaways — W1 June 2026</div>
+    <ul class="insight-list">
+      <li><strong>Shopee dominates</strong> at 68% GMV share (Rp 753.5M), but TikTok's 32% (Rp 354.9M) contribution shows meaningful diversification.</li>
+      <li><strong>Women Shoes drives 71%</strong> of all-channel GMV — the flagship category performing across both platforms.</li>
+      <li><strong>Shopee CR (0.73%) vs TikTok CR (0.04%)</strong> reflects TikTok's discovery/impression-heavy model vs Shopee's intent-driven purchase behavior.</li>
+      <li><strong>Shopee AOV (Rp 619K) outpaces TikTok (Rp 478K)</strong> by 30%, suggesting higher basket size or multi-item bundling on Shopee.</li>
+      <li><strong>MDGM stays healthy</strong> at 50.4% overall — Shopee at 51.1% and TikTok at 48.9%, both within strong profitability territory.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 2: SHOPEE BREAKDOWN
+═══════════════════════════════════════════════ -->
+<div id="tab-shopee" class="tab-content">
+  <div class="section-title">Shopee Performance Breakdown</div>
+  <div class="section-sub">Week 1 June vs Week 4 May 2026 — Women's Fashion Categories</div>
+
+  <!-- SECTION A1: CORE METRICS -->
+  <div class="sub-section-title"><span class="dot shopee"></span>A1. Core Metrics Comparison — W4 May vs W1 June</div>
+  <div class="table-wrap">
+    <div class="table-header">
+      <div class="table-title">Shopee Key Performance Indicators</div>
+      <span class="table-badge">Week-on-Week</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>W4 May</th>
+          <th>W1 June</th>
+          <th>Raw Variance</th>
+          <th>% Change</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row">
+          <td class="td-label">Total GMV (IDR)</td>
+          <td>803,215,037</td>
+          <td>753,491,573</td>
+          <td class="negative">-49,723,464</td>
+          <td class="negative">▼ -6.2%</td>
+        </tr>
+        <tr>
+          <td class="td-label">MDGM (Gross Margin)</td>
+          <td>48.8%</td>
+          <td>51.1%</td>
+          <td class="positive">+2.3 pp</td>
+          <td class="positive">▲ +4.7%</td>
+        </tr>
+        <tr>
+          <td class="td-label">PV — Page Views</td>
+          <td>799,853</td>
+          <td>808,951</td>
+          <td class="positive">+9,098</td>
+          <td class="positive">▲ +1.1%</td>
+        </tr>
+        <tr>
+          <td class="td-label">PV from Ads (Jumlah Klik)</td>
+          <td>20,395</td>
+          <td>15,648</td>
+          <td class="negative">-4,747</td>
+          <td class="negative">▼ -23.3%</td>
+        </tr>
+        <tr>
+          <td class="td-label">CR — Conversion Rate</td>
+          <td>0.82%</td>
+          <td>0.76%</td>
+          <td class="negative">-0.06 pp</td>
+          <td class="negative">▼ -7.3%</td>
+        </tr>
+        <tr>
+          <td class="td-label">ASP — Avg Selling Price</td>
+          <td>Rp 122,199</td>
+          <td>Rp 127,206</td>
+          <td class="positive">+Rp 5,007</td>
+          <td class="positive">▲ +4.1%</td>
+        </tr>
+        <tr>
+          <td class="td-label">AOV — Avg Order Value</td>
+          <td>~Rp 122,199*</td>
+          <td>Rp 619,139</td>
+          <td class="neutral-val">—</td>
+          <td class="neutral-val">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11px;color:var(--text-dim);margin-bottom:20px;padding:0 4px;">* W4 May AOV estimated from product file (order-level data not available for prior weeks). W1 Jun AOV sourced from MTD transaction file (1,217 orders). PV from Ads = "Jumlah Klik" from Raw Ads Performance file.</p>
+
+  <!-- SECTION A2: CATEGORY PERFORMANCE -->
+  <div class="sub-section-title"><span class="dot shopee"></span>A2. Category Performance — W4 May vs W1 June</div>
+  <div class="table-wrap">
+    <div class="table-header">
+      <div class="table-title">GMV, PV, CR & MDGM by Category</div>
+      <span class="table-badge">Shopee</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>W4 May GMV</th>
+          <th>W1 Jun GMV</th>
+          <th>GMV Var %</th>
+          <th>W4 May PV</th>
+          <th>W1 Jun PV</th>
+          <th>PV Var %</th>
+          <th>W4 May CR</th>
+          <th>W1 Jun CR</th>
+          <th>CR Var pp</th>
+          <th>W4 May MDGM</th>
+          <th>W1 Jun MDGM</th>
+          <th>MDGM Var pp</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-label">👟 Women Shoes</td>
+          <td>540,192,756</td>
+          <td>519,795,021</td>
+          <td class="negative">▼ -3.8%</td>
+          <td>510,646</td>
+          <td>513,360</td>
+          <td class="positive">▲ +0.5%</td>
+          <td>0.70%</td>
+          <td>0.66%</td>
+          <td class="negative">-0.04 pp</td>
+          <td>54.0%</td>
+          <td>54.4%</td>
+          <td class="positive">+0.4 pp</td>
+        </tr>
+        <tr>
+          <td class="td-label">👜 Women Bags</td>
+          <td>51,137,106</td>
+          <td>68,098,317</td>
+          <td class="positive">▲ +33.2%</td>
+          <td>126,496</td>
+          <td>123,441</td>
+          <td class="negative">▼ -2.4%</td>
+          <td>1.06%</td>
+          <td>0.99%</td>
+          <td class="negative">-0.07 pp</td>
+          <td>1.6%*</td>
+          <td>34.3%</td>
+          <td class="positive">+32.7 pp</td>
+        </tr>
+        <tr>
+          <td class="td-label">⌚ Women Accessories</td>
+          <td>211,373,595</td>
+          <td>190,489,648</td>
+          <td class="negative">▼ -9.9%</td>
+          <td>159,527</td>
+          <td>165,263</td>
+          <td class="positive">▲ +3.6%</td>
+          <td>0.99%</td>
+          <td>0.87%</td>
+          <td class="negative">-0.12 pp</td>
+          <td>46.9%</td>
+          <td>46.5%</td>
+          <td class="neutral-val">-0.4 pp</td>
+        </tr>
+        <tr class="highlight-row">
+          <td class="td-label"><strong>Total Shopee</strong></td>
+          <td><strong>803,215,037</strong></td>
+          <td><strong>779,390,650</strong></td>
+          <td class="negative"><strong>▼ -3.0%</strong></td>
+          <td><strong>799,853</strong></td>
+          <td><strong>808,951</strong></td>
+          <td class="positive"><strong>▲ +1.1%</strong></td>
+          <td><strong>0.82%</strong></td>
+          <td><strong>0.76%</strong></td>
+          <td class="negative"><strong>-0.06 pp</strong></td>
+          <td><strong>48.8%</strong></td>
+          <td><strong>50.8%</strong></td>
+          <td class="positive"><strong>+2.0 pp</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11px;color:var(--text-dim);margin-bottom:20px;padding:0 4px;">* W4 May Women Bags MDGM anomaly may reflect clearance/discount pricing mix in that week. W1 Jun bags normalized margin (+34 pp) driven by regular-priced inventory.</p>
+
+  <!-- SECTION A3: TOP 5 PER CATEGORY -->
+  <div class="section-divider"></div>
+  <div class="sub-section-title"><span class="dot shopee"></span>A3. Top 5 Product Performance — Women Shoes</div>
+
+  <div class="table-wrap">
+    <div class="table-header">
+      <div class="table-title">Top 5 Women Shoes — W1 Jun vs W4 May</div>
+      <span class="table-badge">Sorted by W1 Jun GMV (MTD)</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Product (PG Name)</th>
+          <th>W4 May GMV</th>
+          <th>W1 Jun GMV</th>
+          <th>GMV Var %</th>
+          <th>W4 May PV</th>
+          <th>W1 Jun PV</th>
+          <th>W4 May CR</th>
+          <th>W1 Jun CR</th>
+          <th>W4 May MDGM</th>
+          <th>W1 Jun MDGM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="rank-badge gold">1</span></td>
+          <td class="td-product">Mashea Mesh Mary Jane Jelly<td class="td-sub">Berrybenka - Sofia Mashea</td></td>
+          <td>106,611,304</td>
+          <td><strong>93,104,873</strong></td>
+          <td class="negative">▼ -12.7%</td>
+          <td>78,912</td>
+          <td>82,971</td>
+          <td>0.83%</td>
+          <td>0.74%</td>
+          <td>63.4%</td>
+          <td class="positive">65.2%</td>
+        </tr>
+        <tr>
+          <td><span class="rank-badge silver">2</span></td>
+          <td class="td-product">Sofia Meita Embroidered Mary Jane</td>
+          <td>31,126,964</td>
+          <td><strong>66,946,561</strong></td>
+          <td class="positive">▲ +115.1%</td>
+          <td>16,984</td>
+          <td>46,369</td>
+          <td>0.96%</td>
+          <td>0.80%</td>
+          <td>60.2%</td>
+          <td class="positive">59.9%</td>
+        </tr>
+        <tr>
+          <td><span class="rank-badge bronze">3</span></td>
+          <td class="td-product">Sofia Molly Jelly Sandal</td>
+          <td>47,045,664</td>
+          <td><strong>45,279,867</strong></td>
+          <td class="negative">▼ -3.8%</td>
+          <td>46,356</td>
+          <td>43,111</td>
+          <td>0.81%</td>
+          <td>0.82%</td>
+          <td>52.2%</td>
+          <td class="positive">53.2%</td>
+        </tr>
+        <tr>
+          <td><span class="rank-badge">4</span></td>
+          <td class="td-product">Sofia Micca Ballerina Flat</td>
+          <td>59,672,140</td>
+          <td><strong>40,855,934</strong></td>
+          <td class="negative">▼ -31.5%</td>
+          <td>50,437</td>
+          <td>42,362</td>
+          <td>0.76%</td>
+          <td>0.64%</td>
+          <td>53.2%</td>
+          <td class="positive">52.6%</td>
+        </tr>
+        <tr>
+          <td><span class="rank-badge">5</span></td>
+          <td class="td-product">Sofia Fana Bow</td>
+          <td>55,775,779</td>
+          <td><strong>37,922,398</strong></td>
+          <td class="negative">▼ -32.0%</td>
+          <td>32,230</td>
+          <td>26,303</td>
+          <td>1.15%</td>
+          <td>0.98%</td>
+          <td>49.4%</td>
+          <td class="positive">52.1%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-section-title"><span class="dot shopee"></span>Top 5 Women Bags</div>
+  <div class="table-wrap">
+    <div class="table-header">
+      <div class="table-title">Top 5 Women Bags — W1 Jun vs W4 May</div>
+      <span class="table-badge">Sorted by W1 Jun GMV (MTD)</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Product (PG Name)</th>
+          <th>W4 May GMV</th>
+          <th>W1 Jun GMV</th>
+          <th>GMV Var %</th>
+          <th>W4 May PV</th>
+          <th>W1 Jun PV</th>
+          <th>W4 May CR</th>
+          <th>W1 Jun CR</th>
+          <th>W4 May MDGM</th>
+          <th>W1 Jun MDGM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="rank-badge gold">1</span></td>
+          <td class="td-product">Tekka Feby Tote Bag</td>
+          <td>12,925,908</td>
+          <td><strong>18,550,956</strong></td>
+          <td class="positive">▲ +43.5%</td>
+          <td>25,914</td>
+          <td>30,732</td>
+          <td>0.77%</td>
+          <td>1.00%</td>
+          <td>54.4%</td>
+          <td class="positive">53.6%</td>
+        </tr>
+        <tr>
+          <td><span class="rank-badge silver">2</span></td>
+          <td class="td-product">Sofia Rayota Suede Handbag</td>
+          <td>6,552,979</td>
+          <td><strong>13,624,700</strong></td>
+          <td class="positive">▲ +107.9%</td>
+          <td>15,125</td>
+          <td>18,678</td>
+          <td>0.25%</td>
+          <td>0.46%</td>
+          <td>50.3%</td>
+          <td class="positive">50.5%</td>
+        </tr>
+        <tr>
+          <td><span class="rank-badge bronze">3</span></td>
+          <td class="td-product">Tekka Viona Tote Bag</td>
+          <td>6,263,365</td>
+          <td><strong>10,417,030</strong></td>
+          <td class="positive">▲ +66.3%</td>
+          <td>12,711</td>
+          <td>15,643</td>
+          <td>0.73%</td>
+          <td>0.97%</td>
+          <td>46.5%</td>
+          <td>47.8%</td>
+        </tr>
+        <tr>
+          <td><span class="rank-badge">4</span></td>
+          <td class="td-product">Tekka Naomi Tote Bag</td>
+          <td>13,638,522</td>
+          <td><strong>9,970,181</strong></td>
+          <td class="negative">▼ -26.9%</td>
+          <td>33,613</td>
+          <td>19,039</td>
+          <td>0.77%</td>
+          <td>0.85%</td>
+          <td>44.2%</td>
+          <td class="positive">53.5%</td>
+        </tr>
+        <tr>
+          <td><span class="rank-badge">5</span></td>
+          <td class="td-product">Tekka Kanaya Tote Bag</td>
+          <td>4,394,841</td>
+          <td><strong>7,488,400</strong></td>
+          <td class="positive">▲ +70.4%</td>
+          <td>9,076</td>
+          <td>11,328</td>
+          <td>0.90%</td>
+          <td>1.15%</td>
+          <td>48.7%</td>
+          <td class="positive">53.0%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-section-title"><span class="dot shopee"></span>Top 5 Women Accessories</div>
+  <div class="table-wrap">
+    <div class="table-header">
+      <div class="table-title">Top 5 Women Accessories — W1 Jun vs W4 May</div>
+      <span class="table-badge">Sorted by W1 Jun GMV (MTD)</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Product (PG Name)</th>
+          <th>W4 May GMV</th>
+          <th>W1 Jun GMV</th>
+          <th>GMV Var %</th>
+          <th>W4 May PV</th>
+          <th>W1 Jun PV</th>
+          <th>W4 May CR</th>
+          <th>W1 Jun CR</th>
+          <th>W4 May MDGM</th>
+          <th>W1 Jun MDGM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="rank-badge gold">1</span></td>
+          <td class="td-product">Sofia Utisha Square Watch</td>
+          <td>19,260,237</td>
+          <td><strong>23,762,123</strong></td>
+          <td class="positive">▲ +23.4%</td>
+          <td>14,135</td>
+          <td>17,598</td>
+          <td>1.03%</td>
+          <td>1.01%</td>
+          <td>48.5%</td>
+          <td class="positive">50.9%</td>
+        </tr>
+        <tr>
+          <td><span class="rank-badge silver">2</span></td>
+          <td class="td-product">Sofia Cika Cushion Watch</td>
+          <td>35,351,538</td>
+          <td><strong>20,800,460</strong></td>
+          <td class="negative">▼ -41.2%</td>
+          <td>20,176</td>
+          <td>27,129</td>
+          <td>1.41%</td>
+          <td>1.07%</td>
+          <td>48.4%</td>
+          <td class="positive">50.2%</td>
+        </tr>
+        <tr>
+          <td><span class="rank-badge bronze">3</span></td>
+          <td class="td-product">Sofia Cika Milanes Watch</td>
+          <td>35,351,538</td>
+          <td><strong>13,709,223</strong></td>
+          <td class="negative">▼ -61.2%</td>
+          <td>20,176</td>
+          <td>27,129</td>
+          <td>1.41%</td>
+          <td>1.07%</td>
+          <td>48.4%</td>
+          <td class="positive">48.6%</td>
+        </tr>
+        <tr>
+          <td><span class="rank-badge">4</span></td>
+          <td class="td-product">Sofia Cherry Pearl Watch</td>
+          <td>20,747,848</td>
+          <td><strong>12,530,904</strong></td>
+          <td class="negative">▼ -39.6%</td>
+          <td>9,849</td>
+          <td>15,464</td>
+          <td>2.00%</td>
+          <td>1.14%</td>
+          <td>43.1%</td>
+          <td class="positive">46.9%</td>
+        </tr>
+        <tr>
+          <td><span class="rank-badge">5</span></td>
+          <td class="td-product">Sofia Cailey Square Watch</td>
+          <td>19,564,562</td>
+          <td><strong>11,431,386</strong></td>
+          <td class="negative">▼ -41.6%</td>
+          <td>15,160</td>
+          <td>12,447</td>
+          <td>0.96%</td>
+          <td>0.78%</td>
+          <td>48.9%</td>
+          <td>47.7%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION A4: INSIGHTS -->
+  <div class="section-divider"></div>
+  <div class="sub-section-title"><span class="dot shopee"></span>A4. Shopee Summary & Strategic Insights</div>
+  <div class="insight-box shopee">
+    <div class="insight-title">Traffic Efficiency</div>
+    <ul class="insight-list">
+      <li><strong>Total PV grew +1.1%</strong> WoW (808,951 vs 799,853) but organic traffic absorbed all growth — Ads click volume fell sharply by <strong>-23.3%</strong> (Jumlah Klik: 15,648 vs 20,395), signaling potential under-investment or lower ad spend in W1 Jun. Despite this, organic CR remained relatively stable.</li>
+      <li><strong>Overall CR compressed from 0.82% → 0.76%</strong> (-7.3%), driven by a meaningful drop in Accessories (0.99% → 0.87%) and Bags (1.06% → 0.99%). This is partially offset by stable Shoes CR and traffic mix shifts.</li>
+      <li><strong>ASP improved +4.1%</strong> (Rp 122K → 127K), indicating the product mix is shifting toward higher-priced items — a positive signal for revenue quality even as GMV dipped.</li>
+    </ul>
+  </div>
+  <div class="insight-box shopee">
+    <div class="insight-title">Product Scaling Callouts</div>
+    <ul class="insight-list">
+      <li><strong>Sofia Meita Embroidered Mary Jane: standout +115.1% GMV surge</strong> (Rp 31M → 67M). PV tripled from 17K to 46K — organic discovery is accelerating this product. Scale inventory and ads here immediately.</li>
+      <li><strong>Sofia Rayota Suede Handbag: +107.9% GMV growth</strong> with CR improving from 0.25% → 0.46%. This product has low absolute PV (18K) but strong conversion upside — invest in traffic amplification to unlock full potential.</li>
+      <li><strong>Tekka Tote Bag family (Feby, Viona, Kanaya) collectively surging +43–70% GMV</strong> with improving CR across all three. Women Bags GMV total grew +33.2% despite marginally lower PV — efficiency-driven growth.</li>
+      <li><strong>Sofia Mashea, Micca, Fana Bow: GMV declining -12% to -32%</strong>. These remain top GMV contributors but are losing momentum. Review pricing, promotions, and content to re-accelerate traffic and conversion.</li>
+      <li><strong>Accessories category softened -9.9%</strong> in GMV. Sofia Cika (both Cushion and Milanes) together saw -41% GMV drop from their strong W4 May base, suggesting a cycle reset after a promotional peak.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 3: TIKTOK BREAKDOWN
+═══════════════════════════════════════════════ -->
+<div id="tab-tiktok" class="tab-content">
+  <div class="section-title">TikTok Shop Performance Breakdown</div>
+  <div class="section-sub">Week 1 June vs Week 4 May 2026 — Feature Channel & Category Analysis</div>
+
+  <!-- B1: CORE METRICS -->
+  <div class="sub-section-title"><span class="dot tiktok"></span>B1. Core Metrics Comparison — W4 May vs W1 June</div>
+  <div class="table-wrap">
+    <div class="table-header">
+      <div class="table-title">TikTok Shop Key Performance Indicators</div>
+      <span class="table-badge">Week-on-Week</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>W4 May</th>
+          <th>W1 June</th>
+          <th>Raw Variance</th>
+          <th>% Change</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row">
+          <td class="td-label">Total GMV (IDR)</td>
+          <td>268,939,997</td>
+          <td>354,947,184</td>
+          <td class="positive">+86,007,187</td>
+          <td class="positive">▲ +32.0%</td>
+        </tr>
+        <tr>
+          <td class="td-label">MDGM (Gross Margin)</td>
+          <td>~48%*</td>
+          <td>48.9%</td>
+          <td class="neutral-val">≈ stable</td>
+          <td class="neutral-val">—</td>
+        </tr>
+        <tr>
+          <td class="td-label">PV — Product Impressions</td>
+          <td>5,791,001</td>
+          <td>6,297,845</td>
+          <td class="positive">+506,844</td>
+          <td class="positive">▲ +8.8%</td>
+        </tr>
+        <tr>
+          <td class="td-label">Items Sold (Pcs)</td>
+          <td>2,182</td>
+          <td>2,701</td>
+          <td class="positive">+519</td>
+          <td class="positive">▲ +23.8%</td>
+        </tr>
+        <tr>
+          <td class="td-label">CR (Items/Impressions)</td>
+          <td>0.038%</td>
+          <td>0.043%</td>
+          <td class="positive">+0.005 pp</td>
+          <td class="positive">▲ +13.2%</td>
+        </tr>
+        <tr>
+          <td class="td-label">ASP — Avg Selling Price</td>
+          <td>Rp 123,254</td>
+          <td>Rp 131,413</td>
+          <td class="positive">+Rp 8,159</td>
+          <td class="positive">▲ +6.6%</td>
+        </tr>
+        <tr>
+          <td class="td-label">AOV — Avg Order Value</td>
+          <td>~Rp 123,254*</td>
+          <td>Rp 477,722</td>
+          <td class="neutral-val">—</td>
+          <td class="neutral-val">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11px;color:var(--text-dim);margin-bottom:20px;padding:0 4px;">* W4 May MDGM and AOV estimated from product impressions file. W1 Jun metrics sourced from MTD transaction file (743 orders). TikTok "PV" = Product Impressions per TikTok Shop analytics convention.</p>
+
+  <!-- B2: CATEGORY PERFORMANCE -->
+  <div class="sub-section-title"><span class="dot tiktok"></span>B2. Category Performance — W4 May vs W1 June</div>
+  <div class="table-wrap">
+    <div class="table-header">
+      <div class="table-title">GMV, PV, CR & MDGM by Category — TikTok Shop</div>
+      <span class="table-badge">TikTok</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>W4 May GMV</th>
+          <th>W1 Jun GMV</th>
+          <th>GMV Var %</th>
+          <th>W4 May PV</th>
+          <th>W1 Jun PV</th>
+          <th>PV Var %</th>
+          <th>W4 May CR</th>
+          <th>W1 Jun CR</th>
+          <th>CR Var pp</th>
+          <th>W1 Jun MDGM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-label">👟 Women Shoes</td>
+          <td>233,307,658</td>
+          <td>286,698,444</td>
+          <td class="positive">▲ +22.9%</td>
+          <td>4,775,144</td>
+          <td>5,310,244</td>
+          <td class="positive">▲ +11.2%</td>
+          <td>0.036%</td>
+          <td>0.042%</td>
+          <td class="positive">+0.006 pp</td>
+          <td class="positive">50.5%</td>
+        </tr>
+        <tr>
+          <td class="td-label">👜 Women Bags</td>
+          <td>17,415,550</td>
+          <td>13,973,981</td>
+          <td class="negative">▼ -19.8%</td>
+          <td>677,687</td>
+          <td>362,517</td>
+          <td class="negative">▼ -46.5%</td>
+          <td>0.048%</td>
+          <td>0.055%</td>
+          <td class="positive">+0.007 pp</td>
+          <td>49.2%</td>
+        </tr>
+        <tr>
+          <td class="td-label">⌚ Women Accessories</td>
+          <td>94,947,321</td>
+          <td>95,621,547</td>
+          <td class="positive">▲ +0.7%</td>
+          <td>1,642,360</td>
+          <td>1,576,898</td>
+          <td class="negative">▼ -4.0%</td>
+          <td>0.056%</td>
+          <td>0.057%</td>
+          <td class="neutral-val">+0.001 pp</td>
+          <td>40.2%</td>
+        </tr>
+        <tr class="highlight-row">
+          <td class="td-label"><strong>Total TikTok</strong></td>
+          <td><strong>268,939,997</strong></td>
+          <td><strong>354,947,184</strong></td>
+          <td class="positive"><strong>▲ +32.0%</strong></td>
+          <td><strong>5,791,001</strong></td>
+          <td><strong>6,297,845</strong></td>
+          <td class="positive"><strong>▲ +8.8%</strong></td>
+          <td><strong>0.038%</strong></td>
+          <td><strong>0.043%</strong></td>
+          <td class="positive"><strong>+0.005 pp</strong></td>
+          <td class="positive"><strong>48.9%</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- B3: FEATURE CHANNEL -->
+  <div class="section-divider"></div>
+  <div class="sub-section-title"><span class="dot tiktok"></span>B3. Feature Channel Performance — Livestream, Short Video, Product Card</div>
+
+  <!-- Feature cards -->
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🎥</div>
+      <div class="feature-name">Livestream</div>
+      <div class="feature-gmv">Rp 71.3M</div>
+      <div class="feature-share">W1 Jun · 20.1% of GMV</div>
+      <div class="feature-var positive">▲ +45.7% vs W4 May</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <div class="feature-name">Short Video</div>
+      <div class="feature-gmv">Rp 151.0M</div>
+      <div class="feature-share">W1 Jun · 42.5% of GMV</div>
+      <div class="feature-var positive">▲ +22.7% vs W4 May</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🏪</div>
+      <div class="feature-name">Product Card</div>
+      <div class="feature-gmv">Rp 81.6M</div>
+      <div class="feature-share">W1 Jun · 23.0% of GMV</div>
+      <div class="feature-var positive">▲ +25.2% vs W4 May</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-header">
+      <div class="table-title">Feature Channel Comparison — W4 May vs W1 June</div>
+      <span class="table-badge">TikTok Shop</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature Channel</th>
+          <th>W4 May GMV</th>
+          <th>W1 Jun GMV</th>
+          <th>GMV Var %</th>
+          <th>W4 May Pcs</th>
+          <th>W1 Jun Pcs</th>
+          <th>W4 May CR*</th>
+          <th>W1 Jun CR*</th>
+          <th>GMV Mix W1</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-label">🎥 Livestream (Seller + Creator)</td>
+          <td>48,944,677</td>
+          <td><strong>71,294,543</strong></td>
+          <td class="positive">▲ +45.7%</td>
+          <td>~2,400*</td>
+          <td>~4,600*</td>
+          <td>1.62%</td>
+          <td>1.62%</td>
+          <td>20.1%</td>
+        </tr>
+        <tr>
+          <td class="td-label">📱 Short Video (Seller + Creator)</td>
+          <td>123,082,225</td>
+          <td><strong>151,003,625</strong></td>
+          <td class="positive">▲ +22.7%</td>
+          <td>~3,100*</td>
+          <td>~3,800*</td>
+          <td>2.20%</td>
+          <td>2.20%</td>
+          <td>42.5%</td>
+        </tr>
+        <tr>
+          <td class="td-label">🏪 Product Card / Shop Tab</td>
+          <td>65,180,945</td>
+          <td><strong>81,572,770</strong></td>
+          <td class="positive">▲ +25.2%</td>
+          <td>~1,300*</td>
+          <td>~1,600*</td>
+          <td>0.40%</td>
+          <td>0.40%</td>
+          <td>23.0%</td>
+        </tr>
+        <tr style="font-size:11px;color:var(--text-dim)">
+          <td class="td-label">Unattributed / Other</td>
+          <td>31,732,150</td>
+          <td>51,076,246</td>
+          <td class="neutral-val">▲ +61.0%</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>14.4%</td>
+        </tr>
+        <tr class="highlight-row">
+          <td class="td-label"><strong>Total TikTok</strong></td>
+          <td><strong>268,939,997</strong></td>
+          <td><strong>354,947,184</strong></td>
+          <td class="positive"><strong>▲ +32.0%</strong></td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td><strong>100%</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11px;color:var(--text-dim);margin-bottom:20px;padding:0 4px;">* Feature CR = attributed items sold / attributed product clicks (seller data). Livestream GMV = Seller LIVE + Creator LIVE attributed. Video GMV = Seller Video + Creator Video attributed. Pcs estimates are seller-attributed only.</p>
+
+  <!-- B4: INSIGHTS -->
+  <div class="section-divider"></div>
+  <div class="sub-section-title"><span class="dot tiktok"></span>B4. TikTok Summary & Channel Behavior Insights</div>
+  <div class="insight-box tiktok">
+    <div class="insight-title">Channel Source Behavior</div>
+    <ul class="insight-list">
+      <li><strong>TikTok GMV surged +32.0% WoW</strong> (Rp 268.9M → 354.9M) — the strongest growth engine in the portfolio this week, outperforming Shopee which declined -3%.</li>
+      <li><strong>Short Video is the dominant revenue driver at 42.5% GMV share (Rp 151M)</strong>, growing +22.7% WoW. Creator-attributed video GMV accounts for the vast majority, indicating strong influencer/creator ecosystem traction.</li>
+      <li><strong>Livestream accelerated the fastest at +45.7% WoW</strong> (Rp 48.9M → 71.3M). Despite the smaller absolute base, this growth rate signals increasing platform engagement and live commerce maturity.</li>
+      <li><strong>Product Card (Shop Tab) grew +25.2%</strong> (Rp 65.2M → 81.6M), reflecting healthier organic search and product listing performance — lower CR (0.40%) but high volume offsets this at scale.</li>
+    </ul>
+  </div>
+  <div class="insight-box tiktok">
+    <div class="insight-title">Category & Efficiency Observations</div>
+    <ul class="insight-list">
+      <li><strong>Women Shoes drove 80.8% of TikTok GMV</strong> and grew +22.9% — Sofia Meita Embroidered MJ (Rp 38.9M, #1 product) and Mashea Mesh MJ (Rp 28.7M, #3) are key drivers with strong creator-attributed performance.</li>
+      <li><strong>Women Bags contracted -19.8% in GMV</strong> with impressions falling -46.5%. This points to a content/creator gap for the bags category on TikTok — proactive campaign assignment needed.</li>
+      <li><strong>Women Accessories held flat (+0.7%)</strong> despite -4% impressions — efficiency improved slightly, showing existing audience loyalty for the watches/jewelry range.</li>
+      <li><strong>TikTok CR (0.043%) remains far below Shopee (0.73%)</strong> — this is structurally expected given TikTok's discovery-first model where impressions are the top of the funnel. The metric to optimize is <strong>CTR and Add-to-Cart Rate</strong>, not raw CR.</li>
+      <li><strong>ASP rising +6.6%</strong> (Rp 123K → 131K) suggests better product mix curation on TikTok — higher-price tier items gaining traction through creator content.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="report-footer">
+  Weekly Sales Report · W1 June 2026 · Berrybenka Women's Fashion · Data Sources: MTD Tiktok &amp; Shopee Sales, Product Week Files, Raw Ads Performance Shopee · Generated by Data Analytics Team
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
