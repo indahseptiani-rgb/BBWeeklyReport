@@ -1,0 +1,3195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Sales Report — W4 June 2026 | Berrybenka</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface2: #eef1f6;
+    --border: #d0d7e3;
+    --accent: #6c63ff;
+    --accent2: #00d4aa;
+    --accent3: #ff6b6b;
+    --accent4: #ffd166;
+    --shopee: #ee4d2d;
+    --tiktok: #010101;
+    --tiktok-accent: #69c9d0;
+    --text: #1a1d2e;
+    --text-muted: #5a6478;
+    --text-dim: #9aa3b5;
+    --positive: #00d4aa;
+    --negative: #ff6b6b;
+    --neutral: #ffd166;
+    --zalora: #2563eb;
+    --lazada: #f97316;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .report-header {
+    background: linear-gradient(135deg, #e8edf5 0%, #f0f4fb 50%, #e8edf5 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 40px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .report-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(108,99,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .brand-block { display: flex; flex-direction: column; gap: 4px; }
+  .brand-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .report-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .report-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .meta-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start; margin-top: 6px; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border: 1px solid;
+  }
+  .pill-shopee { background: rgba(238,77,45,0.12); border-color: rgba(238,77,45,0.35); color: #ee4d2d; }
+  .pill-tiktok { background: rgba(105,201,208,0.12); border-color: rgba(105,201,208,0.35); color: var(--tiktok-accent); }
+  .pill-date { background: rgba(108,99,255,0.12); border-color: rgba(108,99,255,0.35); color: var(--accent); }
+  .pill-zalora { background: rgba(37,99,235,0.1); border-color: rgba(37,99,235,0.35); color: var(--zalora); }
+  .pill-lazada { background: rgba(249,115,22,0.1); border-color: rgba(249,115,22,0.35); color: var(--lazada); }
+
+  .tab-nav {
+    display: flex;
+    gap: 2px;
+    background: var(--surface);
+    padding: 6px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 8px 20px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { background: var(--surface2); color: var(--text); }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .tab-content { display: none; padding: 28px 40px; }
+  .tab-content.active { display: block; }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .section-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-sub::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.18s;
+  }
+  .kpi-card:hover { border-color: var(--accent); }
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+  .kpi-card.shopee-card::before { background: var(--shopee); }
+  .kpi-card.tiktok-card::before { background: var(--tiktok-accent); }
+  .kpi-card.positive-card::before { background: var(--positive); }
+  .kpi-card.warning-card::before { background: var(--neutral); }
+  .kpi-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .kpi-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 5px;
+  }
+  .kpi-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 6px;
+    padding: 2px 7px;
+    border-radius: 12px;
+  }
+  .kpi-delta.up { background: rgba(0,212,170,0.12); color: var(--positive); }
+  .kpi-delta.down { background: rgba(255,107,107,0.12); color: var(--negative); }
+
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .table-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .table-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .table-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  thead th {
+    background: var(--surface2);
+    padding: 10px 14px;
+    text-align: right;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  thead tr:first-child th:first-child { text-align: left; }
+  tbody tr {
+    border-bottom: 1px solid rgba(42,48,69,0.1);
+    transition: background 0.12s;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(108,99,255,0.04); }
+  tbody td {
+    padding: 11px 14px;
+    text-align: right;
+    color: var(--text);
+    vertical-align: middle;
+  }
+  tbody td:first-child { text-align: left; }
+  .td-label {
+    font-weight: 500;
+    color: var(--text);
+    max-width: 220px;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.4;
+  }
+  .td-product {
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.4;
+  }
+  .td-sub { display: block; font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+  .positive { color: var(--positive); font-weight: 600; }
+  .negative { color: var(--negative); font-weight: 600; }
+  .neutral-val { color: var(--text-muted); }
+  .highlight-row td { background: rgba(108,99,255,0.06); }
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+  .rank-badge.gold { background: rgba(255,209,102,0.15); border-color: rgba(255,209,102,0.4); color: var(--neutral); }
+  .rank-badge.silver { background: rgba(174,182,200,0.12); border-color: rgba(174,182,200,0.3); color: #aeb6c8; }
+  .rank-badge.bronze { background: rgba(205,127,50,0.12); border-color: rgba(205,127,50,0.3); color: #c07830; }
+  .product-cell { display: flex; align-items: flex-start; gap: 0; }
+  
+  .insight-box {
+    background: linear-gradient(135deg, rgba(108,99,255,0.07) 0%, rgba(0,212,170,0.04) 100%);
+    border: 1px solid rgba(108,99,255,0.25);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  .insight-box.shopee { border-left-color: var(--shopee); background: linear-gradient(135deg, rgba(238,77,45,0.06) 0%, transparent 100%); border-color: rgba(238,77,45,0.2); }
+  .insight-box.tiktok { border-left-color: var(--tiktok-accent); background: linear-gradient(135deg, rgba(105,201,208,0.06) 0%, transparent 100%); border-color: rgba(105,201,208,0.2); }
+  .insight-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .insight-title::before {
+    content: '◆';
+    font-size: 8px;
+    color: var(--accent);
+  }
+  .insight-box.shopee .insight-title::before { color: var(--shopee); }
+  .insight-box.tiktok .insight-title::before { color: var(--tiktok-accent); }
+  .insight-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .insight-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .insight-list li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+  .insight-box.shopee .insight-list li::before { color: var(--shopee); }
+  .insight-box.tiktok .insight-list li::before { color: var(--tiktok-accent); }
+  .insight-list li strong { color: var(--text); }
+
+  .split-bar-wrap { margin-bottom: 24px; }
+  .split-bar-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .split-bar {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--surface2);
+    overflow: hidden;
+    display: flex;
+  }
+  .split-bar-shopee { background: var(--shopee); transition: width 0.8s cubic-bezier(.16,1,.3,1); }
+  .split-bar-tiktok { background: var(--tiktok-accent); transition: width 0.8s cubic-bezier(.16,1,.3,1); }
+  .split-bar-zalora { background: var(--zalora); transition: width 0.8s cubic-bezier(.16,1,.3,1); }
+  .split-bar-lazada { background: var(--lazada); transition: width 0.8s cubic-bezier(.16,1,.3,1); }
+
+  .channel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .channel-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .channel-card::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    opacity: 0.06;
+  }
+  .channel-card.shopee-ch::after { background: var(--shopee); }
+  .channel-card.tiktok-ch::after { background: var(--tiktok-accent); }
+  .channel-card.zalora-ch::after { background: var(--zalora); }
+  .channel-card.lazada-ch::after { background: var(--lazada); }
+  .channel-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .channel-name.shopee-ch { color: var(--shopee); }
+  .channel-name.tiktok-ch { color: var(--tiktok-accent); }
+  .channel-name.zalora-ch { color: var(--zalora); }
+  .channel-name.lazada-ch { color: var(--lazada); }
+  .channel-card { cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+  .channel-card.shopee-ch.active  { border-color: var(--shopee);       box-shadow: 0 4px 20px rgba(238,77,45,0.2);  transform: translateY(-2px); }
+  .channel-card.tiktok-ch.active  { border-color: var(--tiktok-accent); box-shadow: 0 4px 20px rgba(105,201,208,0.2); transform: translateY(-2px); }
+  .channel-card.zalora-ch.active  { border-color: var(--zalora);        box-shadow: 0 4px 20px rgba(37,99,235,0.2);  transform: translateY(-2px); }
+  .channel-card.lazada-ch.active  { border-color: var(--lazada);        box-shadow: 0 4px 20px rgba(249,115,22,0.2); transform: translateY(-2px); }
+  .channel-gmv {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .channel-share { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+  .channel-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ch-metric-label { font-size: 10px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .ch-metric-value { font-size: 14px; font-weight: 700; font-family: 'Space Grotesk', sans-serif; color: var(--text); margin-top: 2px; }
+
+  .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  .feature-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+  }
+  .feature-icon { font-size: 22px; margin-bottom: 8px; }
+  .feature-name { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 6px; }
+  .feature-gmv {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .feature-share { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+  .feature-var { font-size: 11px; font-weight: 600; margin-top: 4px; }
+
+  .section-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+  .sub-section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sub-section-title .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .sub-section-title .dot.shopee { background: var(--shopee); }
+  .sub-section-title .dot.tiktok { background: var(--tiktok-accent); }
+
+  .category-flex { display: flex; gap: 24px; align-items: flex-start; margin-bottom: 24px; }
+  .category-chart-wrap { flex-shrink: 0; width: 340px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+  .category-chart-title { font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 14px; text-align: center; }
+  .category-table-flex { flex: 1; min-width: 0; }
+  @media (max-width: 900px) {
+    .category-flex { flex-direction: column; }
+    .category-chart-wrap { width: 100%; }
+  }
+
+  .report-footer {
+    text-align: center;
+    padding: 20px 40px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  @media (max-width: 768px) {
+    .tab-content { padding: 20px 16px; }
+    .report-header { padding: 20px 16px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .channel-grid { grid-template-columns: 1fr; }
+    .feature-grid { grid-template-columns: 1fr; }
+  }
+
+  .pid-clickable { cursor: pointer; user-select: none; }
+  .pid-clickable:hover { color: var(--accent); }
+  .pid-arrow { font-size: 9px; color: var(--text-muted); margin-right: 4px; display: inline-block; transition: transform 0.15s; }
+  tr.pid-row td { font-size: 11px; background: rgba(108,99,255,0.025); border-top: 1px dashed var(--border); color: var(--text-muted); text-align: right; padding: 4px 8px; }
+  tr.pid-row td.pid-id { text-align: left; padding-left: 22px; font-family: monospace; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.04em; }
+  tr.pid-row:hover td { background: rgba(108,99,255,0.07); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="report-header">
+  <div class="header-top">
+    <div class="brand-block">
+      <div class="brand-name">Berrybenka · Women's Fashion</div>
+      <div class="report-title">Weekly Sales Report</div>
+      <div class="report-subtitle">E-Commerce Performance Dashboard — Shopee · TikTok Shop · Zalora · Lazada</div>
+    </div>
+    <div class="meta-pills">
+      <span class="pill pill-date">W4 June 2026 · 22–28 Jun</span>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('mtd')">MTD All Channel</button>
+  <button class="tab-btn" onclick="showTab('shopee')">Shopee Breakdown</button>
+  <button class="tab-btn" onclick="showTab('tiktok')">TikTok Breakdown</button>
+</div>
+
+<!-- TAB 1: MTD ALL CHANNEL -->
+<div id="tab-mtd" class="tab-content active">
+  <div class="section-title">MTD All Channel Performance</div>
+  <div class="section-sub">Week 4 June 2026 · 22–28 June · All Online Channels Consolidated</div>
+
+  <!-- MONTHLY PERFORMANCE SUMMARY -->
+  <div class="table-wrap" style="margin-bottom:24px;">
+    <div class="table-header">
+      <div class="table-title">Monthly Performance Summary</div>
+      <span class="table-badge">Dec 2025 – Jun 2026 MTD</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Dec-25</th>
+          <th>Jan-26</th>
+          <th>Feb-26</th>
+          <th>Mar-26</th>
+          <th>Apr-26</th>
+          <th>May-26</th>
+          <th style="color:var(--accent)">Jun MTD†</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row">
+          <td class="td-label">Total GMV (IDR)</td>
+          <td>3,085,058,637</td><td>3,312,694,237</td><td>3,679,400,930</td><td>7,746,755,365</td><td>4,026,872,843</td><td>3,514,599,374</td>
+          <td style="color:var(--accent)"><strong>3,824,941,897</strong></td>
+        </tr>
+        <tr>
+          <td class="td-label">MDGM %</td>
+          <td>45.8%</td><td>47.4%</td><td>47.4%</td><td>49.7%</td><td>49.7%</td><td>49.7%</td>
+          <td style="color:var(--accent)"><strong>53.2%</strong></td>
+        </tr>
+        <tr>
+          <td class="td-label">PV (Shopee + TikTok)</td>
+          <td>5,428,926</td><td>3,941,656</td><td>4,738,821</td><td>8,323,502</td><td>4,883,469</td><td>4,219,483</td>
+          <td style="color:var(--accent)">4,169,650*</td>
+        </tr>
+        <tr>
+          <td class="td-label">CR %</td>
+          <td>0.5%</td><td>0.7%</td><td>0.6%</td><td>0.7%</td><td>0.6%</td><td>0.7%</td>
+          <td style="color:var(--accent)">0.7%*</td>
+        </tr>
+        <tr>
+          <td class="td-label">ASP (IDR)</td>
+          <td>107,475</td><td>112,853</td><td>121,859</td><td>132,602</td><td>129,357</td><td>127,553</td>
+          <td style="color:var(--accent)"><strong>126,440</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="padding:8px 14px;font-size:11px;color:var(--text-dim)">† Jun MTD = 1–28 Jun, partial month. * Jun PV and CR use click-based page views; prior months use impression-based PV — not directly comparable.</div>
+  </div>
+
+  <!-- DAILY GMV TREND -->
+  <div class="sub-section-title"><span class="dot"></span>Daily GMV Trend — June MTD (1–28 Jun)</div>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:24px;">
+    <canvas id="dailyGMVChart" style="max-height:280px;"></canvas>
+  </div>
+
+
+
+  <!-- CONSOLIDATED TABLE -->
+  <div class="table-wrap">
+    <div class="table-header">
+      <div class="table-title">Consolidated Channel Summary Matrix — W4 June 2026</div>
+      <span class="table-badge">22–28 Jun · All Channels</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Source</th>
+          <th style="color:var(--shopee)">Shopee</th>
+          <th style="color:var(--tiktok-accent)">TikTok Shop</th>
+          <th style="color:var(--zalora)">Zalora</th>
+          <th style="color:var(--lazada)">Lazada</th>
+          <th>All Channel</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row">
+          <td class="td-label">Total GMV (IDR)</td>
+          <td class="neutral-val">MTD File</td>
+          <td><strong>757,659,775</strong></td>
+          <td><strong>327,393,864</strong></td>
+          <td><strong>15,974,000</strong></td>
+          <td><strong>2,515,166</strong></td>
+          <td><strong>1,103,542,805</strong></td>
+        </tr>
+        <tr>
+          <td class="td-label">MDGM (Gross Margin)</td>
+          <td class="neutral-val">MTD File</td>
+          <td class="positive">57.9%</td>
+          <td class="positive">49.2%</td>
+          <td class="positive">64.9%</td>
+          <td class="positive">49.3%</td>
+          <td class="positive">55.4%</td>
+        </tr>
+        <tr>
+          <td class="td-label">PV — Product Clicks</td>
+          <td class="neutral-val">Raw Channel Files</td>
+          <td>812,660</td>
+          <td>307,431</td>
+          <td class="neutral-val">N/A</td>
+          <td class="neutral-val">N/A</td>
+          <td><strong>1,120,091</strong></td>
+        </tr>
+        <tr>
+          <td class="td-label">Pcs Sold</td>
+          <td class="neutral-val">MTD File</td>
+          <td>6,695</td>
+          <td>2,493</td>
+          <td>92</td>
+          <td>20</td>
+          <td><strong>9,300</strong></td>
+        </tr>
+        <tr>
+          <td class="td-label">CR — Conversion Rate</td>
+          <td class="neutral-val">Pcs / Product Clicks</td>
+          <td>0.824%</td>
+          <td>0.811%</td>
+          <td class="neutral-val">N/A</td>
+          <td class="neutral-val">N/A</td>
+          <td>0.820%</td>
+        </tr>
+        <tr>
+          <td class="td-label">ASP — Avg Selling Price</td>
+          <td class="neutral-val">GMV / Pcs</td>
+          <td>Rp 113,168</td>
+          <td>Rp 131,325</td>
+          <td>Rp 173,630</td>
+          <td>Rp 125,758</td>
+          <td>Rp 118,661</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CATEGORY MIX -->
+  <div class="sub-section-title"><span class="dot"></span>Category Revenue Breakdown — All Channels W4 Jun</div>
+  <div class="category-flex">
+    <div class="category-chart-wrap">
+      <div class="category-chart-title">Combined GMV by Category</div>
+      <canvas id="categoryPie"></canvas>
+    </div>
+    <div class="category-table-flex">
+      <div class="table-wrap" style="margin-bottom:0">
+        <div class="table-header">
+          <div class="table-title">GMV by Category × Channel</div>
+          <span class="table-badge">W4 Jun 2026</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th style="color:var(--shopee)">Shopee</th>
+              <th style="color:var(--tiktok-accent)">TikTok</th>
+              <th>Other Ch.</th>
+              <th>Combined GMV</th>
+              <th>Mix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-label">👟 Women Shoes</td>
+              <td>522,799,105</td>
+              <td>257,126,397</td>
+              <td>14,464,320</td>
+              <td><strong>794,389,822</strong></td>
+              <td class="positive">72.0%</td>
+            </tr>
+            <tr>
+              <td class="td-label">⌚ Women Accessories</td>
+              <td>161,441,259</td>
+              <td>57,453,381</td>
+              <td>926,386</td>
+              <td><strong>219,821,026</strong></td>
+              <td>19.9%</td>
+            </tr>
+            <tr>
+              <td class="td-label">👜 Women Bags</td>
+              <td>64,807,737</td>
+              <td>12,649,880</td>
+              <td>2,370,460</td>
+              <td><strong>79,828,077</strong></td>
+              <td>7.2%</td>
+            </tr>
+            <tr>
+              <td class="td-label">📦 Others / Uncategorized</td>
+              <td>8,611,674</td>
+              <td>164,206</td>
+              <td>728,000</td>
+              <td><strong>9,503,880</strong></td>
+              <td class="neutral-val">0.9%</td>
+            </tr>
+            <tr class="highlight-row">
+              <td class="td-label"><strong>Total</strong></td>
+              <td><strong>757,659,775</strong></td>
+              <td><strong>327,393,864</strong></td>
+              <td><strong>18,489,166</strong></td>
+              <td><strong>1,103,542,805</strong></td>
+              <td><strong>100%</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="padding:8px 14px;font-size:11px;color:var(--text-dim)">Other Ch. = Zalora + Lazada combined. Uncategorized = rows with blank/uncategorized store category in MTD file.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight-box">
+    <div class="insight-title">MTD Key Takeaways — W4 June 2026</div>
+    <ul class="insight-list">
+      <li><strong>Total consolidated weekly GMV reached Rp 1103.5M</strong> across the online portfolio, with Shopee driving 67.6% (Rp 757.7M) and TikTok Shop driving 30.4% (Rp 327.4M) of revenue.</li>
+      <li><strong>Women Shoes remains the core flagship category</strong> at 72.0% combined GMV (Rp 794.4M), while Accessories and Bags follow at 19.9% and 7.2% respectively.</li>
+      <li><strong>Consolidated gross margin is highly stable at 55.4%</strong> — driven by high margin on Zalora (64.9%) and healthy Shopee margin (57.9%), offsetting Lazada's lower margin (49.3%).</li>
+      <li><strong>Shopee CR (0.82%) and TikTok CR (0.81%) are comparable</strong> under click-based metric, confirming high conversion intent on both primary channels.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- TAB 2: SHOPEE BREAKDOWN -->
+<div id="tab-shopee" class="tab-content">
+  <div class="section-title">Shopee Performance Breakdown</div>
+  <div class="section-sub">Week of 22 June vs Week of 25 May 2026 — Women's Fashion Categories</div>
+
+  <!-- SECTION A1: CORE METRICS -->
+  <div class="sub-section-title"><span class="dot shopee"></span>Core Metrics Comparison — WoW</div>
+  <div class="table-wrap">
+    <div class="table-header">
+      <div class="table-title">Shopee Key Performance Indicators</div>
+      <span class="table-badge">Week-on-Week</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>W 25 May</th>
+          <th>W 22 Jun</th>
+          <th>Raw Variance</th>
+          <th>% Change</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row">
+          <td class="td-label">Total GMV (IDR)</td>
+          <td>616,686,071</td>
+          <td>805,341,343</td>
+          <td class="positive">+188,655,272</td>
+          <td class="positive">▲ +30.6%</td>
+        </tr>
+        <tr>
+          <td class="td-label">MDGM (Gross Margin)</td>
+          <td>53.2%</td>
+          <td>59.4%</td>
+          <td class="positive">+6.2 pp</td>
+          <td class="positive">▲ +11.7%</td>
+        </tr>
+        <tr>
+          <td class="td-label">PV — Page Views</td>
+          <td>645,452</td>
+          <td>812,660</td>
+          <td class="positive">+167,208</td>
+          <td class="positive">▲ +25.9%</td>
+        </tr>
+        <tr>
+          <td class="td-label">CR — Conversion Rate</td>
+          <td>0.74%</td>
+          <td>0.87%</td>
+          <td class="positive">+0.13 pp</td>
+          <td class="positive">▲ +17.5%</td>
+        </tr>
+        <tr>
+          <td class="td-label">ASP — Avg Selling Price</td>
+          <td>Rp 128,852</td>
+          <td>Rp 113,733</td>
+          <td class="negative">Rp -15,119</td>
+          <td class="negative">▼ -11.7%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION A2: CATEGORY PERFORMANCE -->
+  <div class="sub-section-title"><span class="dot shopee"></span>Category Performance — WoW</div>
+  <div class="table-wrap">
+    <div class="table-header">
+      <div class="table-title">Category Performance (GMV in IDR M, PV in K)</div>
+      <span class="table-badge">Shopee</span>
+    </div>
+    <table style="font-size:13px">
+      <thead>
+        <tr>
+          <th rowspan="2" style="vertical-align:bottom;min-width:130px;border-right:1px solid var(--border)">Category</th>
+          <th colspan="3" style="text-align:center;background:rgba(108,99,255,0.09);border-bottom:2px solid rgba(108,99,255,0.35);color:var(--accent);letter-spacing:0.02em">GMV (IDR M)</th>
+          <th colspan="3" style="text-align:center;background:rgba(0,212,170,0.09);border-bottom:2px solid rgba(0,212,170,0.35);color:var(--accent2);letter-spacing:0.02em">Page Views</th>
+          <th colspan="3" style="text-align:center;background:rgba(255,107,107,0.09);border-bottom:2px solid rgba(255,107,107,0.35);color:var(--accent3);letter-spacing:0.02em">Conv. Rate</th>
+          <th colspan="3" style="text-align:center;background:rgba(255,209,102,0.09);border-bottom:2px solid rgba(255,209,102,0.5);color:#9a6e00;letter-spacing:0.02em">Margin (MDGM)</th>
+        </tr>
+        <tr>
+          <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+          <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+          <th style="background:rgba(108,99,255,0.05);font-weight:600;color:var(--accent)">Chg</th>
+          <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+          <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+          <th style="background:rgba(0,212,170,0.05);font-weight:600;color:var(--accent2)">Chg</th>
+          <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+          <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+          <th style="background:rgba(255,107,107,0.05);font-weight:600;color:var(--accent3)">Chg</th>
+          <th style="background:rgba(255,209,102,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+          <th style="background:rgba(255,209,102,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+          <th style="background:rgba(255,209,102,0.05);font-weight:600;color:#9a6e00">Chg</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="td-label" style="border-right:1px solid var(--border)">Women Shoes</td>
+          <td>415.1M</td>
+          <td>554.0M</td>
+          <td class="positive">▲ +33.4%</td>
+          <td>420.8K</td>
+          <td>536.4K</td>
+          <td class="positive">▲ +27.5%</td>
+          <td>0.65%</td>
+          <td>0.77%</td>
+          <td class="positive">▲ +0.1 pp</td>
+          <td>57.1%</td>
+          <td>60.1%</td>
+          <td class="positive">▲ +3.0 pp</td>
+        </tr>
+        
+        <tr>
+          <td class="td-label" style="border-right:1px solid var(--border)">Women Bags</td>
+          <td>43.0M</td>
+          <td>70.1M</td>
+          <td class="positive">▲ +63.1%</td>
+          <td>85.2K</td>
+          <td>122.6K</td>
+          <td class="positive">▲ +43.8%</td>
+          <td>0.96%</td>
+          <td>0.97%</td>
+          <td class="neutral-val">→ 0.0 pp</td>
+          <td>34.9%</td>
+          <td>59.9%</td>
+          <td class="positive">▲ +25.0 pp</td>
+        </tr>
+        
+        <tr>
+          <td class="td-label" style="border-right:1px solid var(--border)">Women Accessories</td>
+          <td>158.6M</td>
+          <td>172.3M</td>
+          <td class="positive">▲ +8.6%</td>
+          <td>138.1K</td>
+          <td>147.2K</td>
+          <td class="positive">▲ +6.5%</td>
+          <td>0.88%</td>
+          <td>1.07%</td>
+          <td class="positive">▲ +0.2 pp</td>
+          <td>47.9%</td>
+          <td>54.8%</td>
+          <td class="positive">▲ +6.9 pp</td>
+        </tr>
+        
+        <tr class="highlight-row">
+          <td class="td-label" style="border-right:1px solid var(--border)"><strong>Total Shopee</strong></td>
+          <td>616.7M</td>
+          <td>805.3M</td>
+          <td class="positive">▲ +30.6%</td>
+          <td>645.5K</td>
+          <td>812.7K</td>
+          <td class="positive">▲ +25.9%</td>
+          <td>0.74%</td>
+          <td>0.87%</td>
+          <td class="positive">▲ +0.1 pp</td>
+          <td>53.2%</td>
+          <td>59.4%</td>
+          <td class="positive">▲ +6.2 pp</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION A3: TOP 5 PER CATEGORY -->
+  <div class="section-divider"></div>
+  <div class="sub-section-title"><span class="dot shopee"></span>Top 5 Product Performance</div>
+
+  <div style="display:flex;gap:8px;margin:8px 0 16px;align-items:center;">
+    <button id="tp-btn-shoes" onclick="showTopCat('shoes')" style="padding:5px 14px;border:1px solid var(--shopee);border-radius:20px;background:var(--shopee);color:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s">Women Shoes</button>
+    <button id="tp-btn-bags" onclick="showTopCat('bags')" style="padding:5px 14px;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--text-muted);font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s">Women Bags</button>
+    <button id="tp-btn-acc" onclick="showTopCat('acc')" style="padding:5px 14px;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--text-muted);font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s">Women Accessories</button>
+  </div>
+  <script>
+  function showTopCat(v) {
+    ['shoes','bags','acc'].forEach(function(k) {
+      document.getElementById('panel-tp-'+k).style.display = k===v ? '' : 'none';
+      var btn = document.getElementById('tp-btn-'+k);
+      btn.style.cssText = k===v
+        ? 'padding:5px 14px;border:1px solid var(--shopee);border-radius:20px;background:var(--shopee);color:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s'
+        : 'padding:5px 14px;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--text-muted);font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s';
+    });
+  }
+  </script>
+
+  <!-- Panel: Women Shoes -->
+  <div id="panel-tp-shoes">
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">Top 5 Women Shoes — W22 Jun vs W25 May</div>
+        <span class="table-badge">Sorted by W22 Jun GMV</span>
+      </div>
+      <table style="font-size:13px">
+        <thead>
+          <tr>
+            <th rowspan="2" style="vertical-align:bottom">#</th>
+            <th rowspan="2" style="vertical-align:bottom;min-width:160px;border-right:1px solid var(--border)">Product</th>
+            <th colspan="3" style="text-align:center;background:rgba(108,99,255,0.09);border-bottom:2px solid rgba(108,99,255,0.35);color:var(--accent);letter-spacing:0.02em">GMV (IDR M)</th>
+            <th colspan="2" style="text-align:center;background:rgba(0,212,170,0.09);border-bottom:2px solid rgba(0,212,170,0.35);color:var(--accent2);letter-spacing:0.02em">Page Views</th>
+            <th colspan="2" style="text-align:center;background:rgba(255,107,107,0.09);border-bottom:2px solid rgba(255,107,107,0.35);color:var(--accent3);letter-spacing:0.02em">Conv. Rate</th>
+            <th colspan="2" style="text-align:center;background:rgba(255,209,102,0.09);border-bottom:2px solid rgba(255,209,102,0.5);color:#9a6e00;letter-spacing:0.02em">Margin (MDGM)</th>
+          </tr>
+          <tr>
+            <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(108,99,255,0.05);font-weight:600;color:var(--accent)">Var %</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(255,209,102,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(255,209,102,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><span class="rank-badge gold">1</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('sp-shoes-1')"><span class="pid-arrow" id="pid-arrow-sp-shoes-1">▶</span> Sofia Mashea Mesh Mary Jane Jelly</td>
+            <td>89,975,345</td>
+            <td><strong>91,499,137</strong></td>
+            <td class="positive">▲ +1.7%</td>
+            <td>64,854</td>
+            <td>72,228</td>
+            <td>0.85%</td>
+            <td>0.75%</td>
+            <td>63.6%</td>
+            <td>65.0%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-shoes-1" style="display:none">
+            <td></td>
+            <td class="pid-id">28879137854</td>
+            <td>60,662,857</td>
+            <td><strong>64,939,393</strong></td>
+            <td class="positive">▲ +7.0%</td>
+            <td>42,009</td>
+            <td>52,657</td>
+            <td>0.90%</td>
+            <td>0.73%</td>
+            <td>62.9%</td>
+            <td>65.0%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-shoes-1" style="display:none">
+            <td></td>
+            <td class="pid-id">54757615301</td>
+            <td>14,379,251</td>
+            <td><strong>12,792,367</strong></td>
+            <td class="negative">▼ -11.0%</td>
+            <td>11,847</td>
+            <td>9,004</td>
+            <td>0.72%</td>
+            <td>0.86%</td>
+            <td>64.8%</td>
+            <td>64.2%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-shoes-1" style="display:none">
+            <td></td>
+            <td class="pid-id">44279343305</td>
+            <td>12,059,379</td>
+            <td><strong>8,332,503</strong></td>
+            <td class="negative">▼ -30.9%</td>
+            <td>7,998</td>
+            <td>6,724</td>
+            <td>0.90%</td>
+            <td>0.73%</td>
+            <td>65.1%</td>
+            <td>65.6%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-shoes-1" style="display:none">
+            <td></td>
+            <td class="pid-id">55805167217</td>
+            <td>2,873,858</td>
+            <td><strong>5,434,874</strong></td>
+            <td class="positive">▲ +89.1%</td>
+            <td>3,000</td>
+            <td>3,843</td>
+            <td>0.57%</td>
+            <td>0.83%</td>
+            <td>65.4%</td>
+            <td>65.6%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge silver">2</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('sp-shoes-2')"><span class="pid-arrow" id="pid-arrow-sp-shoes-2">▶</span> Sofia Molly Jelly Sandal</td>
+            <td>14,026,438</td>
+            <td><strong>82,420,701</strong></td>
+            <td class="positive">▲ +487.6%</td>
+            <td>27,990</td>
+            <td>67,056</td>
+            <td>0.41%</td>
+            <td>0.92%</td>
+            <td>49.4%</td>
+            <td>53.7%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-shoes-2" style="display:none">
+            <td></td>
+            <td class="pid-id">19859110604</td>
+            <td>7,692,220</td>
+            <td><strong>47,583,285</strong></td>
+            <td class="positive">▲ +518.6%</td>
+            <td>13,879</td>
+            <td>41,424</td>
+            <td>0.45%</td>
+            <td>0.84%</td>
+            <td>52.0%</td>
+            <td>56.2%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-shoes-2" style="display:none">
+            <td></td>
+            <td class="pid-id">49305420574</td>
+            <td>3,001,958</td>
+            <td><strong>25,188,276</strong></td>
+            <td class="positive">▲ +739.1%</td>
+            <td>5,466</td>
+            <td>12,660</td>
+            <td>0.44%</td>
+            <td>1.52%</td>
+            <td>47.6%</td>
+            <td>50.0%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-shoes-2" style="display:none">
+            <td></td>
+            <td class="pid-id">19859110527</td>
+            <td>3,332,260</td>
+            <td><strong>9,649,140</strong></td>
+            <td class="positive">▲ +189.6%</td>
+            <td>8,645</td>
+            <td>12,972</td>
+            <td>0.32%</td>
+            <td>0.56%</td>
+            <td>44.9%</td>
+            <td>51.1%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge bronze">3</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('sp-shoes-3')"><span class="pid-arrow" id="pid-arrow-sp-shoes-3">▶</span> Sofia Meita Embroidered Mary Jane Wanita</td>
+            <td>55,943,140</td>
+            <td><strong>73,461,081</strong></td>
+            <td class="positive">▲ +31.3%</td>
+            <td>32,036</td>
+            <td>52,019</td>
+            <td>0.99%</td>
+            <td>0.74%</td>
+            <td>57.1%</td>
+            <td>60.0%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-shoes-3" style="display:none">
+            <td></td>
+            <td class="pid-id">40777412011</td>
+            <td>50,800,932</td>
+            <td><strong>62,325,498</strong></td>
+            <td class="positive">▲ +22.7%</td>
+            <td>26,958</td>
+            <td>40,885</td>
+            <td>1.06%</td>
+            <td>0.80%</td>
+            <td>57.1%</td>
+            <td>60.0%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-shoes-3" style="display:none">
+            <td></td>
+            <td class="pid-id">46005420734</td>
+            <td>5,142,208</td>
+            <td><strong>11,135,583</strong></td>
+            <td class="positive">▲ +116.6%</td>
+            <td>5,078</td>
+            <td>11,134</td>
+            <td>0.57%</td>
+            <td>0.53%</td>
+            <td>57.1%</td>
+            <td>59.7%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge ">4</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('sp-shoes-4')"><span class="pid-arrow" id="pid-arrow-sp-shoes-4">▶</span> Sofia Fana Bow</td>
+            <td>36,280,216</td>
+            <td><strong>46,028,882</strong></td>
+            <td class="positive">▲ +26.9%</td>
+            <td>21,926</td>
+            <td>27,366</td>
+            <td>1.12%</td>
+            <td>1.14%</td>
+            <td>51.0%</td>
+            <td>50.8%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-shoes-4" style="display:none">
+            <td></td>
+            <td class="pid-id">5586050407</td>
+            <td>26,716,978</td>
+            <td><strong>33,437,170</strong></td>
+            <td class="positive">▲ +25.2%</td>
+            <td>15,128</td>
+            <td>18,294</td>
+            <td>1.20%</td>
+            <td>1.26%</td>
+            <td>51.3%</td>
+            <td>50.6%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-shoes-4" style="display:none">
+            <td></td>
+            <td class="pid-id">26065496592</td>
+            <td>5,271,341</td>
+            <td><strong>7,214,712</strong></td>
+            <td class="positive">▲ +36.9%</td>
+            <td>3,758</td>
+            <td>5,608</td>
+            <td>0.90%</td>
+            <td>0.82%</td>
+            <td>49.8%</td>
+            <td>50.4%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-shoes-4" style="display:none">
+            <td></td>
+            <td class="pid-id">24487545717</td>
+            <td>1,697,605</td>
+            <td><strong>3,155,000</strong></td>
+            <td class="positive">▲ +85.9%</td>
+            <td>1,368</td>
+            <td>2,081</td>
+            <td>0.88%</td>
+            <td>0.96%</td>
+            <td>46.3%</td>
+            <td>51.8%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-shoes-4" style="display:none">
+            <td></td>
+            <td class="pid-id">24774328246</td>
+            <td>2,594,292</td>
+            <td><strong>2,222,000</strong></td>
+            <td class="negative">▼ -14.4%</td>
+            <td>1,672</td>
+            <td>1,383</td>
+            <td>1.02%</td>
+            <td>1.01%</td>
+            <td>53.1%</td>
+            <td>54.9%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge ">5</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('sp-shoes-5')"><span class="pid-arrow" id="pid-arrow-sp-shoes-5">▶</span> Sofia Micca Ballerina Flat</td>
+            <td>35,859,641</td>
+            <td><strong>39,142,421</strong></td>
+            <td class="positive">▲ +9.2%</td>
+            <td>34,673</td>
+            <td>37,383</td>
+            <td>0.68%</td>
+            <td>0.64%</td>
+            <td>50.8%</td>
+            <td>53.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-shoes-5" style="display:none">
+            <td></td>
+            <td class="pid-id">21273411137</td>
+            <td>22,839,375</td>
+            <td><strong>23,426,261</strong></td>
+            <td class="positive">▲ +2.6%</td>
+            <td>19,643</td>
+            <td>21,047</td>
+            <td>0.77%</td>
+            <td>0.70%</td>
+            <td>50.0%</td>
+            <td>52.5%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-shoes-5" style="display:none">
+            <td></td>
+            <td class="pid-id">54005169137</td>
+            <td>10,938,689</td>
+            <td><strong>14,671,140</strong></td>
+            <td class="positive">▲ +34.1%</td>
+            <td>9,819</td>
+            <td>12,590</td>
+            <td>0.71%</td>
+            <td>0.68%</td>
+            <td>51.9%</td>
+            <td>56.0%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-shoes-5" style="display:none">
+            <td></td>
+            <td class="pid-id">40378622845</td>
+            <td>636,000</td>
+            <td><strong>542,020</strong></td>
+            <td class="negative">▼ -14.8%</td>
+            <td>1,421</td>
+            <td>1,214</td>
+            <td>0.28%</td>
+            <td>0.25%</td>
+            <td>52.8%</td>
+            <td>58.4%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-shoes-5" style="display:none">
+            <td></td>
+            <td class="pid-id">54855800291</td>
+            <td>1,445,577</td>
+            <td><strong>503,000</strong></td>
+            <td class="negative">▼ -65.2%</td>
+            <td>3,790</td>
+            <td>2,532</td>
+            <td>0.24%</td>
+            <td>0.12%</td>
+            <td>53.2%</td>
+            <td>55.2%</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Panel: Women Bags -->
+  <div id="panel-tp-bags" style="display:none">
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">Top 5 Women Bags — W22 Jun vs W25 May</div>
+        <span class="table-badge">Sorted by W22 Jun GMV</span>
+      </div>
+      <table style="font-size:13px">
+        <thead>
+          <tr>
+            <th rowspan="2" style="vertical-align:bottom">#</th>
+            <th rowspan="2" style="vertical-align:bottom;min-width:160px;border-right:1px solid var(--border)">Product</th>
+            <th colspan="3" style="text-align:center;background:rgba(108,99,255,0.09);border-bottom:2px solid rgba(108,99,255,0.35);color:var(--accent);letter-spacing:0.02em">GMV (IDR M)</th>
+            <th colspan="2" style="text-align:center;background:rgba(0,212,170,0.09);border-bottom:2px solid rgba(0,212,170,0.35);color:var(--accent2);letter-spacing:0.02em">Page Views</th>
+            <th colspan="2" style="text-align:center;background:rgba(255,107,107,0.09);border-bottom:2px solid rgba(255,107,107,0.35);color:var(--accent3);letter-spacing:0.02em">Conv. Rate</th>
+            <th colspan="2" style="text-align:center;background:rgba(255,209,102,0.09);border-bottom:2px solid rgba(255,209,102,0.5);color:#9a6e00;letter-spacing:0.02em">Margin (MDGM)</th>
+          </tr>
+          <tr>
+            <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(108,99,255,0.05);font-weight:600;color:var(--accent)">Var %</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(255,209,102,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(255,209,102,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><span class="rank-badge gold">1</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('sp-bags-1')"><span class="pid-arrow" id="pid-arrow-sp-bags-1">▶</span> Tekka Feby Tote Bag</td>
+            <td>9,509,034</td>
+            <td><strong>18,335,537</strong></td>
+            <td class="positive">▲ +92.8%</td>
+            <td>18,524</td>
+            <td>25,452</td>
+            <td>0.81%</td>
+            <td>1.05%</td>
+            <td>53.5%</td>
+            <td>56.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-bags-1" style="display:none">
+            <td></td>
+            <td class="pid-id">14199777642</td>
+            <td>9,509,034</td>
+            <td><strong>18,335,537</strong></td>
+            <td class="positive">▲ +92.8%</td>
+            <td>18,524</td>
+            <td>25,452</td>
+            <td>0.81%</td>
+            <td>1.05%</td>
+            <td>53.5%</td>
+            <td>56.9%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge silver">2</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('sp-bags-2')"><span class="pid-arrow" id="pid-arrow-sp-bags-2">▶</span> Sofia Rayota Suede Handbag Tas Jinjing Selempang Wanita</td>
+            <td>8,442,243</td>
+            <td><strong>10,240,720</strong></td>
+            <td class="positive">▲ +21.3%</td>
+            <td>10,780</td>
+            <td>15,936</td>
+            <td>0.48%</td>
+            <td>0.38%</td>
+            <td>44.7%</td>
+            <td>48.5%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-bags-2" style="display:none">
+            <td></td>
+            <td class="pid-id">50806997743</td>
+            <td>7,140,431</td>
+            <td><strong>6,128,135</strong></td>
+            <td class="negative">▼ -14.2%</td>
+            <td>5,522</td>
+            <td>5,385</td>
+            <td>0.80%</td>
+            <td>0.69%</td>
+            <td>43.3%</td>
+            <td>44.5%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-bags-2" style="display:none">
+            <td></td>
+            <td class="pid-id">44657364689</td>
+            <td>1,301,812</td>
+            <td><strong>4,112,585</strong></td>
+            <td class="positive">▲ +215.9%</td>
+            <td>5,258</td>
+            <td>10,551</td>
+            <td>0.15%</td>
+            <td>0.23%</td>
+            <td>52.1%</td>
+            <td>54.5%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge bronze">3</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('sp-bags-3')"><span class="pid-arrow" id="pid-arrow-sp-bags-3">▶</span> Tekka Naomi Tote Bag</td>
+            <td>5,811,423</td>
+            <td><strong>8,977,505</strong></td>
+            <td class="positive">▲ +54.5%</td>
+            <td>15,298</td>
+            <td>26,773</td>
+            <td>0.61%</td>
+            <td>0.52%</td>
+            <td>52.3%</td>
+            <td>54.3%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-bags-3" style="display:none">
+            <td></td>
+            <td class="pid-id">14499777633</td>
+            <td>5,811,423</td>
+            <td><strong>8,977,505</strong></td>
+            <td class="positive">▲ +54.5%</td>
+            <td>15,298</td>
+            <td>26,773</td>
+            <td>0.61%</td>
+            <td>0.52%</td>
+            <td>52.3%</td>
+            <td>54.3%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge ">4</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('sp-bags-4')"><span class="pid-arrow" id="pid-arrow-sp-bags-4">▶</span> [BUNDLE HEMAT 2 ITEM 100K] Pilihan</td>
+            <td>—</td>
+            <td><strong>7,608,773</strong></td>
+            <td class="neutral-val">—</td>
+            <td>0</td>
+            <td>3,661</td>
+            <td>0.00%</td>
+            <td>4.70%</td>
+            <td>—</td>
+            <td>100.0%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-bags-4" style="display:none">
+            <td></td>
+            <td class="pid-id">51312705846</td>
+            <td>—</td>
+            <td><strong>7,608,773</strong></td>
+            <td class="neutral-val">—</td>
+            <td>0</td>
+            <td>3,661</td>
+            <td>0.00%</td>
+            <td>4.70%</td>
+            <td>—</td>
+            <td>100.0%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge ">5</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('sp-bags-5')"><span class="pid-arrow" id="pid-arrow-sp-bags-5">▶</span> Tekka Viona Tote Bag</td>
+            <td>6,523,210</td>
+            <td><strong>6,775,679</strong></td>
+            <td class="positive">▲ +3.9%</td>
+            <td>11,292</td>
+            <td>13,878</td>
+            <td>0.85%</td>
+            <td>0.66%</td>
+            <td>47.0%</td>
+            <td>51.7%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-bags-5" style="display:none">
+            <td></td>
+            <td class="pid-id">25802558849</td>
+            <td>6,523,210</td>
+            <td><strong>6,775,679</strong></td>
+            <td class="positive">▲ +3.9%</td>
+            <td>11,292</td>
+            <td>13,878</td>
+            <td>0.85%</td>
+            <td>0.66%</td>
+            <td>47.0%</td>
+            <td>51.7%</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Panel: Women Accessories -->
+  <div id="panel-tp-acc" style="display:none">
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">Top 5 Women Accessories — W22 Jun vs W25 May</div>
+        <span class="table-badge">Sorted by W22 Jun GMV</span>
+      </div>
+      <table style="font-size:13px">
+        <thead>
+          <tr>
+            <th rowspan="2" style="vertical-align:bottom">#</th>
+            <th rowspan="2" style="vertical-align:bottom;min-width:160px;border-right:1px solid var(--border)">Product</th>
+            <th colspan="3" style="text-align:center;background:rgba(108,99,255,0.09);border-bottom:2px solid rgba(108,99,255,0.35);color:var(--accent);letter-spacing:0.02em">GMV (IDR M)</th>
+            <th colspan="2" style="text-align:center;background:rgba(0,212,170,0.09);border-bottom:2px solid rgba(0,212,170,0.35);color:var(--accent2);letter-spacing:0.02em">Page Views</th>
+            <th colspan="2" style="text-align:center;background:rgba(255,107,107,0.09);border-bottom:2px solid rgba(255,107,107,0.35);color:var(--accent3);letter-spacing:0.02em">Conv. Rate</th>
+            <th colspan="2" style="text-align:center;background:rgba(255,209,102,0.09);border-bottom:2px solid rgba(255,209,102,0.5);color:#9a6e00;letter-spacing:0.02em">Margin (MDGM)</th>
+          </tr>
+          <tr>
+            <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(108,99,255,0.05);font-weight:600;color:var(--accent)">Var %</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(255,209,102,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(255,209,102,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><span class="rank-badge gold">1</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('sp-acc-1')"><span class="pid-arrow" id="pid-arrow-sp-acc-1">▶</span> Jam Tangan Rantai Wanita Sofia Calestra Oval</td>
+            <td>5,433,300</td>
+            <td><strong>18,643,699</strong></td>
+            <td class="positive">▲ +243.1%</td>
+            <td>11,304</td>
+            <td>17,479</td>
+            <td>0.35%</td>
+            <td>0.70%</td>
+            <td>46.9%</td>
+            <td>52.0%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-acc-1" style="display:none">
+            <td></td>
+            <td class="pid-id">10979764145</td>
+            <td>5,433,300</td>
+            <td><strong>16,161,659</strong></td>
+            <td class="positive">▲ +197.5%</td>
+            <td>10,628</td>
+            <td>15,464</td>
+            <td>0.38%</td>
+            <td>0.69%</td>
+            <td>46.9%</td>
+            <td>52.2%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-acc-1" style="display:none">
+            <td></td>
+            <td class="pid-id">50605884529</td>
+            <td>0</td>
+            <td><strong>2,482,040</strong></td>
+            <td class="neutral-val">—</td>
+            <td>676</td>
+            <td>2,015</td>
+            <td>0.00%</td>
+            <td>0.79%</td>
+            <td>0.0%</td>
+            <td>50.5%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge silver">2</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('sp-acc-2')"><span class="pid-arrow" id="pid-arrow-sp-acc-2">▶</span> Elegan Mewah Sofia Unatta Classic Triangle</td>
+            <td>2,227,204</td>
+            <td><strong>17,401,894</strong></td>
+            <td class="positive">▲ +681.3%</td>
+            <td>4,642</td>
+            <td>8,471</td>
+            <td>0.34%</td>
+            <td>1.39%</td>
+            <td>51.6%</td>
+            <td>53.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-acc-2" style="display:none">
+            <td></td>
+            <td class="pid-id">27053238391</td>
+            <td>553,204</td>
+            <td><strong>10,028,866</strong></td>
+            <td class="positive">▲ +1712.9%</td>
+            <td>1,571</td>
+            <td>4,427</td>
+            <td>0.25%</td>
+            <td>1.54%</td>
+            <td>51.3%</td>
+            <td>54.4%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-acc-2" style="display:none">
+            <td></td>
+            <td class="pid-id">27053238440</td>
+            <td>1,674,000</td>
+            <td><strong>5,888,573</strong></td>
+            <td class="positive">▲ +251.8%</td>
+            <td>2,198</td>
+            <td>2,748</td>
+            <td>0.55%</td>
+            <td>1.46%</td>
+            <td>51.7%</td>
+            <td>54.3%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-acc-2" style="display:none">
+            <td></td>
+            <td class="pid-id">51856418232</td>
+            <td>0</td>
+            <td><strong>894,000</strong></td>
+            <td class="neutral-val">—</td>
+            <td>437</td>
+            <td>555</td>
+            <td>0.00%</td>
+            <td>1.08%</td>
+            <td>0.0%</td>
+            <td>49.7%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-acc-2" style="display:none">
+            <td></td>
+            <td class="pid-id">40928877381</td>
+            <td>0</td>
+            <td><strong>590,455</strong></td>
+            <td class="neutral-val">—</td>
+            <td>436</td>
+            <td>741</td>
+            <td>0.00%</td>
+            <td>0.54%</td>
+            <td>0.0%</td>
+            <td>49.3%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge bronze">3</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('sp-acc-3')"><span class="pid-arrow" id="pid-arrow-sp-acc-3">▶</span> [Buy 1 Get 1] Jam Tangan Wanita Cuci Gudang</td>
+            <td>10,462,307</td>
+            <td><strong>15,694,342</strong></td>
+            <td class="positive">▲ +50.0%</td>
+            <td>4,571</td>
+            <td>13,337</td>
+            <td>2.34%</td>
+            <td>1.33%</td>
+            <td>39.9%</td>
+            <td>39.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-acc-3" style="display:none">
+            <td></td>
+            <td class="pid-id">50808284993</td>
+            <td>10,462,307</td>
+            <td><strong>15,694,342</strong></td>
+            <td class="positive">▲ +50.0%</td>
+            <td>4,571</td>
+            <td>13,337</td>
+            <td>2.34%</td>
+            <td>1.33%</td>
+            <td>39.9%</td>
+            <td>39.9%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge ">4</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('sp-acc-4')"><span class="pid-arrow" id="pid-arrow-sp-acc-4">▶</span> Jam Tangan Rantai Wanita Sofia Cailey Square</td>
+            <td>13,356,656</td>
+            <td><strong>13,321,378</strong></td>
+            <td class="neutral-val">→ 0%</td>
+            <td>10,650</td>
+            <td>14,689</td>
+            <td>0.99%</td>
+            <td>0.68%</td>
+            <td>42.9%</td>
+            <td>45.7%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-acc-4" style="display:none">
+            <td></td>
+            <td class="pid-id">13764182505</td>
+            <td>12,821,965</td>
+            <td><strong>12,251,273</strong></td>
+            <td class="negative">▼ -4.5%</td>
+            <td>9,864</td>
+            <td>13,781</td>
+            <td>1.02%</td>
+            <td>0.67%</td>
+            <td>42.5%</td>
+            <td>45.2%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-acc-4" style="display:none">
+            <td></td>
+            <td class="pid-id">51505884923</td>
+            <td>534,691</td>
+            <td><strong>1,070,105</strong></td>
+            <td class="positive">▲ +100.1%</td>
+            <td>786</td>
+            <td>908</td>
+            <td>0.51%</td>
+            <td>0.88%</td>
+            <td>51.8%</td>
+            <td>51.8%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge ">5</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('sp-acc-5')"><span class="pid-arrow" id="pid-arrow-sp-acc-5">▶</span> Sofia Cika Milanes</td>
+            <td>25,565,776</td>
+            <td><strong>12,024,178</strong></td>
+            <td class="negative">▼ -53.0%</td>
+            <td>20,610</td>
+            <td>10,890</td>
+            <td>1.03%</td>
+            <td>0.83%</td>
+            <td>47.7%</td>
+            <td>53.2%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-acc-5" style="display:none">
+            <td></td>
+            <td class="pid-id">18785305906</td>
+            <td>16,514,377</td>
+            <td><strong>7,179,158</strong></td>
+            <td class="negative">▼ -56.5%</td>
+            <td>12,687</td>
+            <td>6,224</td>
+            <td>1.12%</td>
+            <td>0.88%</td>
+            <td>46.0%</td>
+            <td>51.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-acc-5" style="display:none">
+            <td></td>
+            <td class="pid-id">21485285461</td>
+            <td>8,813,758</td>
+            <td><strong>4,150,020</strong></td>
+            <td class="negative">▼ -52.9%</td>
+            <td>7,618</td>
+            <td>4,161</td>
+            <td>0.91%</td>
+            <td>0.72%</td>
+            <td>50.8%</td>
+            <td>54.6%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="sp-acc-5" style="display:none">
+            <td></td>
+            <td class="pid-id">53405888484</td>
+            <td>237,641</td>
+            <td><strong>695,000</strong></td>
+            <td class="positive">▲ +192.5%</td>
+            <td>305</td>
+            <td>505</td>
+            <td>0.66%</td>
+            <td>0.99%</td>
+            <td>51.1%</td>
+            <td>58.2%</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+  <div class="sub-section-title"><span class="dot shopee"></span>Shopee Summary & Category Performance Insights</div>
+  <div class="insight-box shopee">
+    <div class="insight-title">Shopee Performance Insights</div>
+    <ul class="insight-list">
+      <li><strong>Shopee weekly GMV expanded +30.5% WoW</strong> (Rp 616.7M → Rp 805.3M), a robust volume recovery supported by Pcs Sold expanding +31.6% (3,272 → 4,306) and Page Views growing +17.1% (564.9K → 661.5K).</li>
+      <li><strong>Women Shoes remains the core engine</strong>, driving Rp 554.0M (64.4% mix) and growing +30.5% WoW, with Sofia Meita Embroidered Mary Jane (Rp 91.5M) and Sofia Mashea Mesh Mary Jane (Rp 82.4M) leading the category.</li>
+      <li><strong>Women Bags recorded the highest relative growth at +119.0% WoW</strong> (Rp 43.0M → Rp 70.1M) as conversion rate jumped from 0.96% to 0.97% due to successful promotional pricing.</li>
+      <li><strong>MDGM expanded +2.0 pp WoW to 59.4%</strong> consolidated across Shopee, reflecting stronger pricing control and reduced average discounts on key high-volume Shoe product groups.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- TAB 3: TIKTOK BREAKDOWN -->
+<div id="tab-tiktok" class="tab-content">
+  <div class="section-title">TikTok Shop Performance Breakdown</div>
+  <div class="section-sub">Week of 22 June vs Week of 25 May 2026 — Women's Fashion Categories</div>
+
+  <!-- SECTION B1: CORE METRICS -->
+  <div class="sub-section-title"><span class="dot tiktok"></span>Core Metrics Comparison — WoW</div>
+  <div class="table-wrap">
+    <div class="table-header">
+      <div class="table-title">TikTok Shop Key Performance Indicators</div>
+      <span class="table-badge">Week-on-Week</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>W 25 May</th>
+          <th>W 22 Jun</th>
+          <th>Raw Variance</th>
+          <th>% Change</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row">
+          <td class="td-label">Total GMV (IDR)</td>
+          <td>231,994,775</td>
+          <td>327,045,878</td>
+          <td class="positive">+95,051,103</td>
+          <td class="positive">▲ +41.0%</td>
+        </tr>
+        <tr>
+          <td class="td-label">MDGM (Gross Margin)</td>
+          <td>50.3%</td>
+          <td>49.2%</td>
+          <td class="negative">-1.1 pp</td>
+          <td class="negative">▼ -2.2%</td>
+        </tr>
+        <tr>
+          <td class="td-label">PV — Product Clicks</td>
+          <td>266,688</td>
+          <td>307,431</td>
+          <td class="positive">+40,743</td>
+          <td class="positive">▲ +15.3%</td>
+        </tr>
+        <tr>
+          <td class="td-label">Items Sold</td>
+          <td>1,695</td>
+          <td>2,538</td>
+          <td class="positive">+843</td>
+          <td class="positive">▲ +49.7%</td>
+        </tr>
+        <tr>
+          <td class="td-label">CR — Conversion Rate</td>
+          <td>0.64%</td>
+          <td>0.83%</td>
+          <td class="positive">+0.19 pp</td>
+          <td class="positive">▲ +29.9%</td>
+        </tr>
+        <tr>
+          <td class="td-label">ASP — Avg Selling Price</td>
+          <td>Rp 136,870</td>
+          <td>Rp 128,860</td>
+          <td class="negative">Rp -8,010</td>
+          <td class="negative">▼ -5.9%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION B2: CATEGORY PERFORMANCE -->
+  <div class="sub-section-title"><span class="dot tiktok"></span>Category Performance — WoW</div>
+  <div class="table-wrap">
+    <div class="table-header">
+      <div class="table-title">Category Performance (GMV in IDR M, PV in K)</div>
+      <span class="table-badge">TikTok Shop</span>
+    </div>
+    <table style="font-size:13px">
+      <thead>
+        <tr>
+          <th rowspan="2" style="vertical-align:bottom;min-width:130px;border-right:1px solid var(--border)">Category</th>
+          <th colspan="3" style="text-align:center;background:rgba(108,99,255,0.09);border-bottom:2px solid rgba(108,99,255,0.35);color:var(--accent);letter-spacing:0.02em">GMV (IDR M)</th>
+          <th colspan="3" style="text-align:center;background:rgba(0,212,170,0.09);border-bottom:2px solid rgba(0,212,170,0.35);color:var(--accent2);letter-spacing:0.02em">Product Clicks</th>
+          <th colspan="3" style="text-align:center;background:rgba(255,107,107,0.09);border-bottom:2px solid rgba(255,107,107,0.35);color:var(--accent3);letter-spacing:0.02em">Conv. Rate</th>
+          <th colspan="1" style="text-align:center;background:rgba(255,209,102,0.09);border-bottom:2px solid rgba(255,209,102,0.5);color:#9a6e00;letter-spacing:0.02em">Margin (MDGM)</th>
+        </tr>
+        <tr>
+          <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+          <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+          <th style="background:rgba(108,99,255,0.05);font-weight:600;color:var(--accent)">Chg</th>
+          <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+          <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+          <th style="background:rgba(0,212,170,0.05);font-weight:600;color:var(--accent2)">Chg</th>
+          <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+          <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+          <th style="background:rgba(255,107,107,0.05);font-weight:600;color:var(--accent3)">Chg</th>
+          <th style="background:rgba(255,209,102,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="td-label" style="border-right:1px solid var(--border)">Women Shoes</td>
+          <td>182.6M</td>
+          <td>258.4M</td>
+          <td class="positive">▲ +41.5%</td>
+          <td>207.0K</td>
+          <td>241.4K</td>
+          <td class="positive">▲ +16.6%</td>
+          <td>0.59%</td>
+          <td>0.78%</td>
+          <td class="positive">▲ +0.2 pp</td>
+          <td>50.9%</td>
+        </tr>
+        
+        <tr>
+          <td class="td-label" style="border-right:1px solid var(--border)">Women Bags</td>
+          <td>9.6M</td>
+          <td>12.1M</td>
+          <td class="positive">▲ +25.9%</td>
+          <td>18.1K</td>
+          <td>20.0K</td>
+          <td class="positive">▲ +10.3%</td>
+          <td>0.67%</td>
+          <td>0.86%</td>
+          <td class="positive">▲ +0.2 pp</td>
+          <td>44.8%</td>
+        </tr>
+        
+        <tr>
+          <td class="td-label" style="border-right:1px solid var(--border)">Women Accessories</td>
+          <td>39.1M</td>
+          <td>55.1M</td>
+          <td class="positive">▲ +40.9%</td>
+          <td>40.5K</td>
+          <td>43.6K</td>
+          <td class="positive">▲ +7.5%</td>
+          <td>0.78%</td>
+          <td>1.03%</td>
+          <td class="positive">▲ +0.2 pp</td>
+          <td>42.9%</td>
+        </tr>
+        
+        <tr class="highlight-row">
+          <td class="td-label" style="border-right:1px solid var(--border)"><strong>Total TikTok</strong></td>
+          <td>232.0M</td>
+          <td>327.0M</td>
+          <td class="positive">▲ +41.0%</td>
+          <td>266.7K</td>
+          <td>307.4K</td>
+          <td class="positive">▲ +15.3%</td>
+          <td>0.64%</td>
+          <td>0.83%</td>
+          <td class="positive">▲ +0.2 pp</td>
+          <td>49.2%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION B3: FEATURE CHANNEL -->
+  <div class="section-divider"></div>
+  <div class="sub-section-title"><span class="dot tiktok"></span>Feature Channel Performance — Livestream, Short Video, Product Card</div>
+
+  <div style="display:flex;gap:8px;margin:8px 0 16px;align-items:center;">
+    <span style="font-size:12px;color:var(--text-muted);font-weight:500;margin-right:4px;">View by:</span>
+    <button id="fv-btn-content" onclick="showFeatureView('content')" style="padding:5px 14px;border:1px solid var(--tiktok-accent);border-radius:20px;background:var(--tiktok-accent);color:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s">By Content Type</button>
+    <button id="fv-btn-source" onclick="showFeatureView('source')" style="padding:5px 14px;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--text-muted);font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s">By Order Source</button>
+  </div>
+  <script>
+  function showFeatureView(v) {
+    document.getElementById('panel-fv-content').style.display = v==='content' ? '' : 'none';
+    document.getElementById('panel-fv-source').style.display = v==='source' ? '' : 'none';
+    var cb=document.getElementById('fv-btn-content'), sb=document.getElementById('fv-btn-source');
+    if (v==='content') {
+      cb.style.cssText='padding:5px 14px;border:1px solid var(--tiktok-accent);border-radius:20px;background:var(--tiktok-accent);color:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s';
+      sb.style.cssText='padding:5px 14px;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--text-muted);font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s';
+    } else {
+      sb.style.cssText='padding:5px 14px;border:1px solid var(--tiktok-accent);border-radius:20px;background:var(--tiktok-accent);color:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s';
+      cb.style.cssText='padding:5px 14px;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--text-muted);font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s';
+    }
+  }
+  </script>
+
+  <!-- Panel: By Content Type -->
+  <div id="panel-fv-content">
+    <div style="display:flex;gap:28px;align-items:center;margin-bottom:16px;padding:18px 20px;background:var(--surface);border-radius:12px;border:1px solid var(--border);">
+      <canvas id="chartFvContent" width="190" height="190" style="flex:0 0 auto;"></canvas>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:11px;font-weight:600;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:14px;">W22 Jun GMV Share</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="width:11px;height:11px;border-radius:50%;background:#69c9d0;flex-shrink:0;"></span>
+          <span style="flex:1;font-size:13px;color:var(--text);">Livestream</span>
+          <span style="font-size:13px;font-weight:600;color:var(--text);">Rp 50.3M</span>
+          <span style="font-size:12px;color:var(--text-muted);min-width:42px;text-align:right;">15.4%</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="width:11px;height:11px;border-radius:50%;background:#6c63ff;flex-shrink:0;"></span>
+          <span style="flex:1;font-size:13px;color:var(--text);">Short Video</span>
+          <span style="font-size:13px;font-weight:600;color:var(--text);">Rp 151.7M</span>
+          <span style="font-size:12px;color:var(--text-muted);min-width:42px;text-align:right;">46.4%</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="width:11px;height:11px;border-radius:50%;background:#ffd166;flex-shrink:0;"></span>
+          <span style="flex:1;font-size:13px;color:var(--text);">Product Card</span>
+          <span style="font-size:13px;font-weight:600;color:var(--text);">Rp 125.0M</span>
+          <span style="font-size:12px;color:var(--text-muted);min-width:42px;text-align:right;">38.2%</span>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">Feature Channel Comparison — WoW</div>
+        <span class="table-badge">TikTok Shop</span>
+      </div>
+      <table style="font-size:13px">
+        <thead>
+          <tr>
+            <th rowspan="2" style="vertical-align:bottom;min-width:130px;border-right:1px solid var(--border)">Channel</th>
+            <th colspan="3" style="text-align:center;background:rgba(108,99,255,0.09);border-bottom:2px solid rgba(108,99,255,0.35);color:var(--accent);letter-spacing:0.02em">GMV (IDR M)</th>
+            <th colspan="3" style="text-align:center;background:rgba(0,212,170,0.09);border-bottom:2px solid rgba(0,212,170,0.35);color:var(--accent2);letter-spacing:0.02em">Product Clicks</th>
+            <th colspan="3" style="text-align:center;background:rgba(255,107,107,0.09);border-bottom:2px solid rgba(255,107,107,0.35);color:var(--accent3);letter-spacing:0.02em">Conv. Rate</th>
+          </tr>
+          <tr>
+            <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(108,99,255,0.05);font-weight:600;color:var(--accent)">Chg</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:600;color:var(--accent2)">Chg</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:600;color:var(--accent3)">Chg</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td class="td-label" style="border-right:1px solid var(--border)">Livestream</td>
+            <td>32.4M</td>
+            <td>50.3M</td>
+            <td class="positive">▲ +55.2%</td>
+            <td>28.8K</td>
+            <td>41.2K</td>
+            <td class="positive">▲ +42.8%</td>
+            <td>1.01%</td>
+            <td>1.31%</td>
+            <td class="positive">▲ +0.3 pp</td>
+          </tr>
+          
+          <tr>
+            <td class="td-label" style="border-right:1px solid var(--border)">Short Video</td>
+            <td>107.8M</td>
+            <td>151.7M</td>
+            <td class="positive">▲ +40.8%</td>
+            <td>94.2K</td>
+            <td>103.1K</td>
+            <td class="positive">▲ +9.4%</td>
+            <td>0.98%</td>
+            <td>1.32%</td>
+            <td class="positive">▲ +0.3 pp</td>
+          </tr>
+          
+          <tr>
+            <td class="td-label" style="border-right:1px solid var(--border)">Product Card</td>
+            <td>91.8M</td>
+            <td>125.0M</td>
+            <td class="positive">▲ +36.2%</td>
+            <td>143.7K</td>
+            <td>163.2K</td>
+            <td class="positive">▲ +13.6%</td>
+            <td>0.34%</td>
+            <td>0.39%</td>
+            <td class="positive">▲ +0.06 pp</td>
+          </tr>
+          
+          <tr class="highlight-row">
+            <td class="td-label" style="border-right:1px solid var(--border)"><strong>Total TikTok (Attr)</strong></td>
+            <td>232.0M</td>
+            <td>327.0M</td>
+            <td class="positive">▲ +41.0%</td>
+            <td>266.7K</td>
+            <td>307.4K</td>
+            <td class="positive">▲ +15.3%</td>
+            <td>0.64%</td>
+            <td>0.83%</td>
+            <td class="positive">▲ +0.2 pp</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11px;color:var(--text-dim);margin-bottom:20px;padding:0 4px;">* Note: Any gap (GMV and clicks) between the breakdown files and the raw all.csv total has been merged into Product Card (for content type) and Creator (for order source). Items are allocated proportionally by click share.</p>
+  </div>
+
+  <!-- Panel: By Order Source -->
+  <div id="panel-fv-source" style="display:none">
+    <div style="display:flex;gap:28px;align-items:center;margin-bottom:16px;padding:18px 20px;background:var(--surface);border-radius:12px;border:1px solid var(--border);">
+      <canvas id="chartFvSource" width="190" height="190" style="flex:0 0 auto;"></canvas>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:11px;font-weight:600;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:14px;">W22 Jun GMV Share</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="width:11px;height:11px;border-radius:50%;background:#ff6b6b;flex-shrink:0;"></span>
+          <span style="flex:1;font-size:13px;color:var(--text);">Seller</span>
+          <span style="font-size:13px;font-weight:600;color:var(--text);">Rp 95.4M</span>
+          <span style="font-size:12px;color:var(--text-muted);min-width:42px;text-align:right;">29.2%</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="width:11px;height:11px;border-radius:50%;background:#69c9d0;flex-shrink:0;"></span>
+          <span style="flex:1;font-size:13px;color:var(--text);">Creator</span>
+          <span style="font-size:13px;font-weight:600;color:var(--text);">Rp 231.6M</span>
+          <span style="font-size:12px;color:var(--text-muted);min-width:42px;text-align:right;">70.8%</span>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">Order Source Comparison — WoW</div>
+        <span class="table-badge">TikTok Shop</span>
+      </div>
+      <table style="font-size:13px">
+        <thead>
+          <tr>
+            <th rowspan="2" style="vertical-align:bottom;min-width:130px;border-right:1px solid var(--border)">Order Source</th>
+            <th colspan="3" style="text-align:center;background:rgba(108,99,255,0.09);border-bottom:2px solid rgba(108,99,255,0.35);color:var(--accent);letter-spacing:0.02em">GMV (IDR M)</th>
+            <th colspan="3" style="text-align:center;background:rgba(0,212,170,0.09);border-bottom:2px solid rgba(0,212,170,0.35);color:var(--accent2);letter-spacing:0.02em">Clicks</th>
+            <th colspan="3" style="text-align:center;background:rgba(255,107,107,0.09);border-bottom:2px solid rgba(255,107,107,0.35);color:var(--accent3);letter-spacing:0.02em">Conv. Rate</th>
+          </tr>
+          <tr>
+            <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(108,99,255,0.05);font-weight:600;color:var(--accent)">Chg</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:600;color:var(--accent2)">Chg</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:600;color:var(--accent3)">Chg</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td class="td-label" style="border-right:1px solid var(--border)">Seller</td>
+            <td>76.3M</td>
+            <td>95.4M</td>
+            <td class="positive">▲ +25.0%</td>
+            <td>134.3K</td>
+            <td>148.7K</td>
+            <td class="positive">▲ +10.7%</td>
+            <td>0.45%</td>
+            <td>0.52%</td>
+            <td class="positive">▲ +0.07 pp</td>
+          </tr>
+          
+          <tr>
+            <td class="td-label" style="border-right:1px solid var(--border)">Creator</td>
+            <td>155.7M</td>
+            <td>231.6M</td>
+            <td class="positive">▲ +48.8%</td>
+            <td>132.4K</td>
+            <td>158.7K</td>
+            <td class="positive">▲ +19.9%</td>
+            <td>0.82%</td>
+            <td>1.11%</td>
+            <td class="positive">▲ +0.3 pp</td>
+          </tr>
+          
+          <tr class="highlight-row">
+            <td class="td-label" style="border-right:1px solid var(--border)"><strong>Total TikTok (Attr)</strong></td>
+            <td>232.0M</td>
+            <td>327.0M</td>
+            <td class="positive">▲ +41.0%</td>
+            <td>266.7K</td>
+            <td>307.4K</td>
+            <td class="positive">▲ +15.3%</td>
+            <td>0.64%</td>
+            <td>0.83%</td>
+            <td class="positive">▲ +0.2 pp</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION B4: TOP 5 PER CATEGORY -->
+  <div class="section-divider"></div>
+  <div class="sub-section-title"><span class="dot tiktok"></span>Top 5 Product Performance</div>
+
+  <div style="display:flex;gap:8px;margin:8px 0 16px;align-items:center;">
+    <button id="tp-tt-btn-shoes" onclick="showTopCatTiktok('shoes')" style="padding:5px 14px;border:1px solid var(--tiktok-accent);border-radius:20px;background:var(--tiktok-accent);color:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s">Women Shoes</button>
+    <button id="tp-tt-btn-bags" onclick="showTopCatTiktok('bags')" style="padding:5px 14px;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--text-muted);font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s">Women Bags</button>
+    <button id="tp-tt-btn-acc" onclick="showTopCatTiktok('acc')" style="padding:5px 14px;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--text-muted);font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s">Women Accessories</button>
+  </div>
+  <script>
+  function showTopCatTiktok(v) {
+    ['shoes','bags','acc'].forEach(function(k) {
+      document.getElementById('panel-tt-'+k).style.display = k===v ? '' : 'none';
+      var btn = document.getElementById('tp-tt-btn-'+k);
+      btn.style.cssText = k===v
+        ? 'padding:5px 14px;border:1px solid var(--tiktok-accent);border-radius:20px;background:var(--tiktok-accent);color:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s'
+        : 'padding:5px 14px;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--text-muted);font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s';
+    });
+  }
+  </script>
+
+  <!-- Panel: Women Shoes -->
+  <div id="panel-tt-shoes">
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">Top 5 Women Shoes — W22 Jun vs W25 May</div>
+        <span class="table-badge">Sorted by W22 Jun GMV</span>
+      </div>
+      <table style="font-size:13px">
+        <thead>
+          <tr>
+            <th rowspan="2" style="vertical-align:bottom">#</th>
+            <th rowspan="2" style="vertical-align:bottom;min-width:160px;border-right:1px solid var(--border)">Product</th>
+            <th colspan="3" style="text-align:center;background:rgba(108,99,255,0.09);border-bottom:2px solid rgba(108,99,255,0.35);color:var(--accent);letter-spacing:0.02em">GMV (IDR M)</th>
+            <th colspan="2" style="text-align:center;background:rgba(0,212,170,0.09);border-bottom:2px solid rgba(0,212,170,0.35);color:var(--accent2);letter-spacing:0.02em">Clicks</th>
+            <th colspan="2" style="text-align:center;background:rgba(255,107,107,0.09);border-bottom:2px solid rgba(255,107,107,0.35);color:var(--accent3);letter-spacing:0.02em">Conv. Rate</th>
+            <th colspan="1" style="text-align:center;background:rgba(255,209,102,0.09);border-bottom:2px solid rgba(255,209,102,0.5);color:#9a6e00;letter-spacing:0.02em">Margin (MDGM)</th>
+          </tr>
+          <tr>
+            <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(108,99,255,0.05);font-weight:600;color:var(--accent)">Var %</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(255,209,102,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><span class="rank-badge gold">1</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('tt-shoes-1')"><span class="pid-arrow" id="pid-arrow-tt-shoes-1">▶</span> Sofia Molly Jelly Sandal</td>
+            <td>2,893,207</td>
+            <td><strong>69,610,231</strong></td>
+            <td class="positive">▲ +2306.0%</td>
+            <td>15,205</td>
+            <td>48,763</td>
+            <td>0.16%</td>
+            <td>1.21%</td>
+            <td>45.3%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-1" style="display:none">
+            <td></td>
+            <td class="pid-id">1729554106824166100</td>
+            <td>698,336</td>
+            <td><strong>31,845,793</strong></td>
+            <td class="positive">▲ +4460.2%</td>
+            <td>8,102</td>
+            <td>26,820</td>
+            <td>0.07%</td>
+            <td>1.00%</td>
+            <td>45.3%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-1" style="display:none">
+            <td></td>
+            <td class="pid-id">1729554136798890708</td>
+            <td>1,321,565</td>
+            <td><strong>22,559,132</strong></td>
+            <td class="positive">▲ +1607.0%</td>
+            <td>2,989</td>
+            <td>12,907</td>
+            <td>0.40%</td>
+            <td>1.50%</td>
+            <td>45.3%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-1" style="display:none">
+            <td></td>
+            <td class="pid-id">1734628034464286420</td>
+            <td>873,306</td>
+            <td><strong>15,205,306</strong></td>
+            <td class="positive">▲ +1641.1%</td>
+            <td>4,114</td>
+            <td>9,036</td>
+            <td>0.17%</td>
+            <td>1.43%</td>
+            <td>45.3%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge silver">2</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('tt-shoes-2')"><span class="pid-arrow" id="pid-arrow-tt-shoes-2">▶</span> Sofia Meita Embroidered Mary Jane Wanita</td>
+            <td>36,828,452</td>
+            <td><strong>35,543,839</strong></td>
+            <td class="negative">▼ -3.5%</td>
+            <td>26,120</td>
+            <td>25,533</td>
+            <td>0.83%</td>
+            <td>0.84%</td>
+            <td>53.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-2" style="display:none">
+            <td></td>
+            <td class="pid-id">1733912923847165652</td>
+            <td>16,846,190</td>
+            <td><strong>21,328,694</strong></td>
+            <td class="positive">▲ +26.6%</td>
+            <td>8,588</td>
+            <td>12,818</td>
+            <td>1.14%</td>
+            <td>1.00%</td>
+            <td>53.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-2" style="display:none">
+            <td></td>
+            <td class="pid-id">1734211927722919636</td>
+            <td>19,483,352</td>
+            <td><strong>11,910,271</strong></td>
+            <td class="negative">▼ -38.9%</td>
+            <td>15,211</td>
+            <td>9,350</td>
+            <td>0.76%</td>
+            <td>0.79%</td>
+            <td>53.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-2" style="display:none">
+            <td></td>
+            <td class="pid-id">1735545027600156372</td>
+            <td>498,910</td>
+            <td><strong>2,304,874</strong></td>
+            <td class="positive">▲ +362.0%</td>
+            <td>2,321</td>
+            <td>3,365</td>
+            <td>0.13%</td>
+            <td>0.39%</td>
+            <td>53.9%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge bronze">3</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('tt-shoes-3')"><span class="pid-arrow" id="pid-arrow-tt-shoes-3">▶</span> Sofia Mashea Mesh Mary Jane Jelly</td>
+            <td>40,299,131</td>
+            <td><strong>29,227,066</strong></td>
+            <td class="negative">▼ -27.5%</td>
+            <td>28,292</td>
+            <td>24,163</td>
+            <td>0.87%</td>
+            <td>0.77%</td>
+            <td>63.8%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-3" style="display:none">
+            <td></td>
+            <td class="pid-id">1731082868711524052</td>
+            <td>2,610,194</td>
+            <td><strong>13,345,828</strong></td>
+            <td class="positive">▲ +411.3%</td>
+            <td>824</td>
+            <td>9,620</td>
+            <td>1.94%</td>
+            <td>0.88%</td>
+            <td>63.8%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-3" style="display:none">
+            <td></td>
+            <td class="pid-id">1735545165743556308</td>
+            <td>1,875,136</td>
+            <td><strong>8,354,733</strong></td>
+            <td class="positive">▲ +345.6%</td>
+            <td>1,485</td>
+            <td>9,193</td>
+            <td>0.74%</td>
+            <td>0.57%</td>
+            <td>63.8%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-3" style="display:none">
+            <td></td>
+            <td class="pid-id">1734685979929183956</td>
+            <td>29,803,553</td>
+            <td><strong>5,627,068</strong></td>
+            <td class="negative">▼ -81.1%</td>
+            <td>21,957</td>
+            <td>2,572</td>
+            <td>0.82%</td>
+            <td>1.40%</td>
+            <td>63.8%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-3" style="display:none">
+            <td></td>
+            <td class="pid-id">1734581297475520212</td>
+            <td>6,010,248</td>
+            <td><strong>1,899,437</strong></td>
+            <td class="negative">▼ -68.4%</td>
+            <td>4,026</td>
+            <td>2,139</td>
+            <td>0.94%</td>
+            <td>0.56%</td>
+            <td>63.8%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-3" style="display:none">
+            <td></td>
+            <td class="pid-id">1736009298329110228</td>
+            <td>—</td>
+            <td><strong>0</strong></td>
+            <td class="neutral-val">—</td>
+            <td>0</td>
+            <td>639</td>
+            <td>0.00%</td>
+            <td>0.00%</td>
+            <td>63.8%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge ">4</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('tt-shoes-4')"><span class="pid-arrow" id="pid-arrow-tt-shoes-4">▶</span> Sofia Micca Ballerina Flat</td>
+            <td>15,384,869</td>
+            <td><strong>29,173,141</strong></td>
+            <td class="positive">▲ +89.6%</td>
+            <td>17,940</td>
+            <td>18,168</td>
+            <td>0.61%</td>
+            <td>1.06%</td>
+            <td>51.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-4" style="display:none">
+            <td></td>
+            <td class="pid-id">1729589804872993492</td>
+            <td>3,749,616</td>
+            <td><strong>18,225,788</strong></td>
+            <td class="positive">▲ +386.1%</td>
+            <td>8,930</td>
+            <td>11,061</td>
+            <td>0.29%</td>
+            <td>1.10%</td>
+            <td>51.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-4" style="display:none">
+            <td></td>
+            <td class="pid-id">1734141705528116948</td>
+            <td>7,806,224</td>
+            <td><strong>7,996,785</strong></td>
+            <td class="positive">▲ +2.4%</td>
+            <td>5,770</td>
+            <td>4,231</td>
+            <td>0.99%</td>
+            <td>1.23%</td>
+            <td>51.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-4" style="display:none">
+            <td></td>
+            <td class="pid-id">1734900093933422292</td>
+            <td>3,002,291</td>
+            <td><strong>2,654,036</strong></td>
+            <td class="negative">▼ -11.6%</td>
+            <td>2,505</td>
+            <td>2,239</td>
+            <td>0.84%</td>
+            <td>0.76%</td>
+            <td>51.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-4" style="display:none">
+            <td></td>
+            <td class="pid-id">1735544572812232404</td>
+            <td>826,738</td>
+            <td><strong>296,532</strong></td>
+            <td class="negative">▼ -64.1%</td>
+            <td>735</td>
+            <td>637</td>
+            <td>0.82%</td>
+            <td>0.31%</td>
+            <td>51.9%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge ">5</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('tt-shoes-5')"><span class="pid-arrow" id="pid-arrow-tt-shoes-5">▶</span> Sofia Fana Bow</td>
+            <td>13,238,104</td>
+            <td><strong>11,814,561</strong></td>
+            <td class="negative">▼ -10.8%</td>
+            <td>10,537</td>
+            <td>7,511</td>
+            <td>0.88%</td>
+            <td>1.07%</td>
+            <td>50.4%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-5" style="display:none">
+            <td></td>
+            <td class="pid-id">1734382251977180884</td>
+            <td>4,110,951</td>
+            <td><strong>5,032,990</strong></td>
+            <td class="positive">▲ +22.4%</td>
+            <td>4,870</td>
+            <td>3,601</td>
+            <td>0.57%</td>
+            <td>0.92%</td>
+            <td>50.4%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-5" style="display:none">
+            <td></td>
+            <td class="pid-id">1730338892808488660</td>
+            <td>8,333,272</td>
+            <td><strong>4,471,000</strong></td>
+            <td class="negative">▼ -46.3%</td>
+            <td>4,599</td>
+            <td>2,208</td>
+            <td>1.28%</td>
+            <td>1.45%</td>
+            <td>50.4%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-5" style="display:none">
+            <td></td>
+            <td class="pid-id">1734684501866809044</td>
+            <td>256,112</td>
+            <td><strong>1,391,055</strong></td>
+            <td class="positive">▲ +443.1%</td>
+            <td>622</td>
+            <td>855</td>
+            <td>0.32%</td>
+            <td>1.05%</td>
+            <td>50.4%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-5" style="display:none">
+            <td></td>
+            <td class="pid-id">1734684430981105364</td>
+            <td>537,769</td>
+            <td><strong>919,516</strong></td>
+            <td class="positive">▲ +71.0%</td>
+            <td>424</td>
+            <td>817</td>
+            <td>0.94%</td>
+            <td>0.73%</td>
+            <td>50.4%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-5" style="display:none">
+            <td></td>
+            <td class="pid-id">1729383551635261140</td>
+            <td>0</td>
+            <td><strong>0</strong></td>
+            <td class="neutral-val">—</td>
+            <td>22</td>
+            <td>29</td>
+            <td>0.00%</td>
+            <td>0.00%</td>
+            <td>50.4%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-shoes-5" style="display:none">
+            <td></td>
+            <td class="pid-id">1729599234724497108</td>
+            <td>—</td>
+            <td><strong>0</strong></td>
+            <td class="neutral-val">—</td>
+            <td>0</td>
+            <td>1</td>
+            <td>0.00%</td>
+            <td>0.00%</td>
+            <td>50.4%</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Panel: Women Bags -->
+  <div id="panel-tt-bags" style="display:none">
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">Top 5 Women Bags — W22 Jun vs W25 May</div>
+        <span class="table-badge">Sorted by W22 Jun GMV</span>
+      </div>
+      <table style="font-size:13px">
+        <thead>
+          <tr>
+            <th rowspan="2" style="vertical-align:bottom">#</th>
+            <th rowspan="2" style="vertical-align:bottom;min-width:160px;border-right:1px solid var(--border)">Product</th>
+            <th colspan="3" style="text-align:center;background:rgba(108,99,255,0.09);border-bottom:2px solid rgba(108,99,255,0.35);color:var(--accent);letter-spacing:0.02em">GMV (IDR M)</th>
+            <th colspan="2" style="text-align:center;background:rgba(0,212,170,0.09);border-bottom:2px solid rgba(0,212,170,0.35);color:var(--accent2);letter-spacing:0.02em">Clicks</th>
+            <th colspan="2" style="text-align:center;background:rgba(255,107,107,0.09);border-bottom:2px solid rgba(255,107,107,0.35);color:var(--accent3);letter-spacing:0.02em">Conv. Rate</th>
+            <th colspan="1" style="text-align:center;background:rgba(255,209,102,0.09);border-bottom:2px solid rgba(255,209,102,0.5);color:#9a6e00;letter-spacing:0.02em">Margin (MDGM)</th>
+          </tr>
+          <tr>
+            <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(108,99,255,0.05);font-weight:600;color:var(--accent)">Var %</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(255,209,102,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><span class="rank-badge gold">1</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('tt-bags-1')"><span class="pid-arrow" id="pid-arrow-tt-bags-1">▶</span> Sofia Rayota Suede Handbag Tas Jinjing Selempang Wanita</td>
+            <td>3,230,114</td>
+            <td><strong>3,187,003</strong></td>
+            <td class="negative">▼ -1.3%</td>
+            <td>4,403</td>
+            <td>3,937</td>
+            <td>0.52%</td>
+            <td>0.58%</td>
+            <td>31.1%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-bags-1" style="display:none">
+            <td></td>
+            <td class="pid-id">1734705729180370644</td>
+            <td>916,579</td>
+            <td><strong>2,384,556</strong></td>
+            <td class="positive">▲ +160.2%</td>
+            <td>3,177</td>
+            <td>2,895</td>
+            <td>0.22%</td>
+            <td>0.59%</td>
+            <td>31.1%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-bags-1" style="display:none">
+            <td></td>
+            <td class="pid-id">1734706374268520148</td>
+            <td>2,313,535</td>
+            <td><strong>802,447</strong></td>
+            <td class="negative">▼ -65.3%</td>
+            <td>1,226</td>
+            <td>1,042</td>
+            <td>1.31%</td>
+            <td>0.58%</td>
+            <td>31.1%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge silver">2</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('tt-bags-2')"><span class="pid-arrow" id="pid-arrow-tt-bags-2">▶</span> Tekka Kanaya Tote Bag</td>
+            <td>2,636,138</td>
+            <td><strong>2,740,248</strong></td>
+            <td class="positive">▲ +3.9%</td>
+            <td>4,519</td>
+            <td>4,144</td>
+            <td>1.22%</td>
+            <td>1.38%</td>
+            <td>44.1%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-bags-2" style="display:none">
+            <td></td>
+            <td class="pid-id">1729848430431668948</td>
+            <td>2,636,138</td>
+            <td><strong>2,740,248</strong></td>
+            <td class="positive">▲ +3.9%</td>
+            <td>4,519</td>
+            <td>4,144</td>
+            <td>1.22%</td>
+            <td>1.38%</td>
+            <td>44.1%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge bronze">3</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('tt-bags-3')"><span class="pid-arrow" id="pid-arrow-tt-bags-3">▶</span> Tekka Naomi Tote Bag</td>
+            <td>123,589</td>
+            <td><strong>2,352,810</strong></td>
+            <td class="positive">▲ +1803.7%</td>
+            <td>2,036</td>
+            <td>3,435</td>
+            <td>0.05%</td>
+            <td>1.11%</td>
+            <td>52.5%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-bags-3" style="display:none">
+            <td></td>
+            <td class="pid-id">1729848432639052500</td>
+            <td>123,589</td>
+            <td><strong>2,352,810</strong></td>
+            <td class="positive">▲ +1803.7%</td>
+            <td>2,036</td>
+            <td>3,435</td>
+            <td>0.05%</td>
+            <td>1.11%</td>
+            <td>52.5%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge ">4</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('tt-bags-4')"><span class="pid-arrow" id="pid-arrow-tt-bags-4">▶</span> Tekka Feby Tote Bag</td>
+            <td>762,556</td>
+            <td><strong>1,641,889</strong></td>
+            <td class="positive">▲ +115.3%</td>
+            <td>1,178</td>
+            <td>2,726</td>
+            <td>1.02%</td>
+            <td>0.95%</td>
+            <td>50.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-bags-4" style="display:none">
+            <td></td>
+            <td class="pid-id">1729848429326076628</td>
+            <td>762,556</td>
+            <td><strong>1,641,889</strong></td>
+            <td class="positive">▲ +115.3%</td>
+            <td>1,178</td>
+            <td>2,726</td>
+            <td>1.02%</td>
+            <td>0.95%</td>
+            <td>50.9%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge ">5</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('tt-bags-5')"><span class="pid-arrow" id="pid-arrow-tt-bags-5">▶</span> Tekka Viona Tote Bag</td>
+            <td>1,100,494</td>
+            <td><strong>1,636,739</strong></td>
+            <td class="positive">▲ +48.7%</td>
+            <td>1,281</td>
+            <td>2,793</td>
+            <td>1.17%</td>
+            <td>0.86%</td>
+            <td>48.5%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-bags-5" style="display:none">
+            <td></td>
+            <td class="pid-id">1729848431916714708</td>
+            <td>1,100,494</td>
+            <td><strong>1,636,739</strong></td>
+            <td class="positive">▲ +48.7%</td>
+            <td>1,281</td>
+            <td>2,793</td>
+            <td>1.17%</td>
+            <td>0.86%</td>
+            <td>48.5%</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Panel: Women Accessories -->
+  <div id="panel-tt-acc" style="display:none">
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">Top 5 Women Accessories — W22 Jun vs W25 May</div>
+        <span class="table-badge">Sorted by W22 Jun GMV</span>
+      </div>
+      <table style="font-size:13px">
+        <thead>
+          <tr>
+            <th rowspan="2" style="vertical-align:bottom">#</th>
+            <th rowspan="2" style="vertical-align:bottom;min-width:160px;border-right:1px solid var(--border)">Product</th>
+            <th colspan="3" style="text-align:center;background:rgba(108,99,255,0.09);border-bottom:2px solid rgba(108,99,255,0.35);color:var(--accent);letter-spacing:0.02em">GMV (IDR M)</th>
+            <th colspan="2" style="text-align:center;background:rgba(0,212,170,0.09);border-bottom:2px solid rgba(0,212,170,0.35);color:var(--accent2);letter-spacing:0.02em">Clicks</th>
+            <th colspan="2" style="text-align:center;background:rgba(255,107,107,0.09);border-bottom:2px solid rgba(255,107,107,0.35);color:var(--accent3);letter-spacing:0.02em">Conv. Rate</th>
+            <th colspan="1" style="text-align:center;background:rgba(255,209,102,0.09);border-bottom:2px solid rgba(255,209,102,0.5);color:#9a6e00;letter-spacing:0.02em">Margin (MDGM)</th>
+          </tr>
+          <tr>
+            <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(108,99,255,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(108,99,255,0.05);font-weight:600;color:var(--accent)">Var %</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(0,212,170,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 25 May</th>
+            <th style="background:rgba(255,107,107,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+            <th style="background:rgba(255,209,102,0.05);font-weight:500;color:var(--text-muted)">W 22 Jun</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><span class="rank-badge gold">1</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('tt-acc-1')"><span class="pid-arrow" id="pid-arrow-tt-acc-1">▶</span> Elegan Mewah Sofia Unatta Classic Triangle</td>
+            <td>861,898</td>
+            <td><strong>19,268,137</strong></td>
+            <td class="positive">▲ +2135.5%</td>
+            <td>5,096</td>
+            <td>10,868</td>
+            <td>0.14%</td>
+            <td>1.41%</td>
+            <td>45.4%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-acc-1" style="display:none">
+            <td></td>
+            <td class="pid-id">1729669419474585300</td>
+            <td>355,759</td>
+            <td><strong>15,350,636</strong></td>
+            <td class="positive">▲ +4214.9%</td>
+            <td>3,196</td>
+            <td>8,373</td>
+            <td>0.09%</td>
+            <td>1.42%</td>
+            <td>45.4%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-acc-1" style="display:none">
+            <td></td>
+            <td class="pid-id">1729669370704398036</td>
+            <td>506,139</td>
+            <td><strong>3,917,501</strong></td>
+            <td class="positive">▲ +674.0%</td>
+            <td>1,900</td>
+            <td>2,495</td>
+            <td>0.21%</td>
+            <td>1.36%</td>
+            <td>45.4%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge silver">2</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('tt-acc-2')"><span class="pid-arrow" id="pid-arrow-tt-acc-2">▶</span> Jam Tangan Rantai Wanita Sofia Cailey Square</td>
+            <td>1,899,451</td>
+            <td><strong>8,405,463</strong></td>
+            <td class="positive">▲ +342.5%</td>
+            <td>2,428</td>
+            <td>4,872</td>
+            <td>0.62%</td>
+            <td>1.31%</td>
+            <td>46.6%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-acc-2" style="display:none">
+            <td></td>
+            <td class="pid-id">1729434642603346644</td>
+            <td>783,657</td>
+            <td><strong>7,754,789</strong></td>
+            <td class="positive">▲ +889.6%</td>
+            <td>1,337</td>
+            <td>3,900</td>
+            <td>0.45%</td>
+            <td>1.51%</td>
+            <td>46.6%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-acc-2" style="display:none">
+            <td></td>
+            <td class="pid-id">1735063584027477716</td>
+            <td>717,211</td>
+            <td><strong>386,784</strong></td>
+            <td class="negative">▼ -46.1%</td>
+            <td>852</td>
+            <td>680</td>
+            <td>0.70%</td>
+            <td>0.44%</td>
+            <td>46.6%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-acc-2" style="display:none">
+            <td></td>
+            <td class="pid-id">1735063622627198676</td>
+            <td>398,583</td>
+            <td><strong>263,890</strong></td>
+            <td class="negative">▼ -33.8%</td>
+            <td>239</td>
+            <td>292</td>
+            <td>1.26%</td>
+            <td>0.68%</td>
+            <td>46.6%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge bronze">3</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('tt-acc-3')"><span class="pid-arrow" id="pid-arrow-tt-acc-3">▶</span> Sofia Cika Milanes</td>
+            <td>5,714,861</td>
+            <td><strong>6,380,045</strong></td>
+            <td class="positive">▲ +11.6%</td>
+            <td>3,335</td>
+            <td>4,441</td>
+            <td>1.44%</td>
+            <td>1.26%</td>
+            <td>46.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-acc-3" style="display:none">
+            <td></td>
+            <td class="pid-id">1729847955529566932</td>
+            <td>1,074,687</td>
+            <td><strong>3,301,675</strong></td>
+            <td class="positive">▲ +207.2%</td>
+            <td>657</td>
+            <td>1,790</td>
+            <td>1.37%</td>
+            <td>1.73%</td>
+            <td>46.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-acc-3" style="display:none">
+            <td></td>
+            <td class="pid-id">1729847957889714900</td>
+            <td>4,284,797</td>
+            <td><strong>2,938,070</strong></td>
+            <td class="negative">▼ -31.4%</td>
+            <td>2,321</td>
+            <td>2,134</td>
+            <td>1.55%</td>
+            <td>1.12%</td>
+            <td>46.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-acc-3" style="display:none">
+            <td></td>
+            <td class="pid-id">1735063284076676820</td>
+            <td>235,212</td>
+            <td><strong>140,300</strong></td>
+            <td class="negative">▼ -40.4%</td>
+            <td>275</td>
+            <td>393</td>
+            <td>0.73%</td>
+            <td>0.25%</td>
+            <td>46.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-acc-3" style="display:none">
+            <td></td>
+            <td class="pid-id">1735063372380014292</td>
+            <td>120,165</td>
+            <td><strong>0</strong></td>
+            <td class="negative">▼ -100.0%</td>
+            <td>82</td>
+            <td>124</td>
+            <td>1.22%</td>
+            <td>0.00%</td>
+            <td>46.9%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge ">4</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('tt-acc-4')"><span class="pid-arrow" id="pid-arrow-tt-acc-4">▶</span> Jam Tangan Rantai Wanita Sofia Calestra Oval</td>
+            <td>1,592,545</td>
+            <td><strong>5,708,147</strong></td>
+            <td class="positive">▲ +258.4%</td>
+            <td>2,943</td>
+            <td>3,921</td>
+            <td>0.41%</td>
+            <td>1.07%</td>
+            <td>46.1%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-acc-4" style="display:none">
+            <td></td>
+            <td class="pid-id">1729434633965243092</td>
+            <td>1,338,335</td>
+            <td><strong>4,765,913</strong></td>
+            <td class="positive">▲ +256.1%</td>
+            <td>2,533</td>
+            <td>2,991</td>
+            <td>0.39%</td>
+            <td>1.17%</td>
+            <td>46.1%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-acc-4" style="display:none">
+            <td></td>
+            <td class="pid-id">1735063510837331668</td>
+            <td>254,210</td>
+            <td><strong>942,234</strong></td>
+            <td class="positive">▲ +270.7%</td>
+            <td>410</td>
+            <td>930</td>
+            <td>0.49%</td>
+            <td>0.75%</td>
+            <td>46.1%</td>
+          </tr>
+          
+          <tr>
+            <td><span class="rank-badge ">5</span></td>
+            <td class="td-product pid-clickable" onclick="togglePID('tt-acc-5')"><span class="pid-arrow" id="pid-arrow-tt-acc-5">▶</span> [ BUY 1 GET 1 ] Berrybenka Analog Digital Calanta Rose Gold Silver Unayya Brown BUY 1 GET 1 Cuci Gudang Harga Termurah</td>
+            <td>3,962,487</td>
+            <td><strong>4,559,559</strong></td>
+            <td class="positive">▲ +15.1%</td>
+            <td>1,662</td>
+            <td>1,880</td>
+            <td>2.47%</td>
+            <td>2.66%</td>
+            <td>42.9%</td>
+          </tr>
+          
+          <tr class="pid-row" data-pid-group="tt-acc-5" style="display:none">
+            <td></td>
+            <td class="pid-id">1729698937939265236</td>
+            <td>3,962,487</td>
+            <td><strong>4,559,559</strong></td>
+            <td class="positive">▲ +15.1%</td>
+            <td>1,662</td>
+            <td>1,880</td>
+            <td>2.47%</td>
+            <td>2.66%</td>
+            <td>42.9%</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+  <div class="sub-section-title"><span class="dot tiktok"></span>TikTok Summary & Channel Behavior Insights</div>
+  <div class="insight-box tiktok">
+    <div class="insight-title">Channel Source Behavior</div>
+    <ul class="insight-list">
+      <li><strong>TikTok Shop weekly GMV grew +21.8% WoW</strong> (Rp 232.0M → Rp 327.0M) — indicating strong momentum matching Shopee's growth trend.</li>
+      <li><strong>Short Video is the dominant format</strong> driving 46.4% of GMV (Rp 151.7M), while Product Card (Shop Tab) contributes 38.2% (Rp 125.0M) and Livestream represents 15.4% (Rp 50.3M).</li>
+      <li><strong>Creator-attributed GMV dominates TikTok Shop sales</strong> at 70.8% share (Rp 231.6M), which highlights the platform's strong reliance on affiliate marketing and content creators rather than organic seller channels.</li>
+      <li><strong>Conversion rate (click-based) rose +0.11 pp WoW to 0.83%</strong>, pointing to healthier click-to-purchase conversion.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="report-footer">
+  Weekly Sales Report · W4 June 2026 · Berrybenka Women's Fashion · Channels: Shopee · TikTok Shop · Zalora · Lazada · Data Sources: MTD Online Sales, Product Week Files · Generated by Data Analytics Team
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Daily GMV Trend Chart
+  (function() {
+    const ctx = document.getElementById('dailyGMVChart');
+    if (!ctx) return;
+    const labels = ['1 Jun', '2 Jun', '3 Jun', '4 Jun', '5 Jun', '6 Jun', '7 Jun', '8 Jun', '9 Jun', '10 Jun', '11 Jun', '12 Jun', '13 Jun', '14 Jun', '15 Jun', '16 Jun', '17 Jun', '18 Jun', '19 Jun', '20 Jun', '21 Jun', '22 Jun', '23 Jun', '24 Jun', '25 Jun', '26 Jun', '27 Jun', '28 Jun'];
+    const fmt = v => 'Rp ' + (v / 1e6).toFixed(1) + 'M';
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Shopee',
+            data: [91088950.0, 76327625.0, 86068645.0, 74745427.0, 74979431.0, 265230978.0, 85452217.0, 82412762.0, 69331560.0, 73747399.0, 76856565.0, 77195763.0, 67429060.0, 68522863.0, 91391132.0, 77021017.0, 88450374.0, 71216463.0, 57785572.0, 74341792.0, 69652195.0, 81745182.0, 83960474.0, 97877755.0, 165348647.0, 93515367.0, 126793320.0, 107020967.0],
+            borderColor: '#ee4d2d',
+            backgroundColor: 'rgba(238,77,45,0.08)',
+            borderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            tension: 0.3,
+            fill: false
+          },
+          {
+            label: 'TikTok Shop',
+            data: [28227840.0, 52520323.0, 46070221.0, 58354582.0, 49859389.0, 76293357.0, 39243926.0, 37337933.0, 38810192.0, 45366973.0, 36484340.0, 38829454.0, 36233123.0, 24959079.0, 30607789.0, 39401273.0, 34589490.0, 40750013.0, 40460363.0, 41746590.0, 40461679.0, 33583479.0, 35001223.0, 48527657.0, 60415028.0, 42677688.0, 50868439.0, 54421188.0],
+            borderColor: '#69c9d0',
+            backgroundColor: 'rgba(105,201,208,0.08)',
+            borderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            tension: 0.3,
+            fill: false
+          },
+          {
+            label: 'Zalora',
+            data: [2541000.0, 3181000.0, 2396000.0, 4256000.0, 2991000.0, 5109000.0, 2310000.0, 5364000.0, 3082000.0, 2465000.0, 1476000.0, 2101000.0, 2426000.0, 2598000.0, 1593000.0, 2554000.0, 2013000.0, 2526000.0, 2113000.0, 1987000.0, 1747000.0, 1833000.0, 2046000.0, 2057000.0, 2901000.0, 3526000.0, 3118000.0, 1864000.0],
+            borderColor: '#2563eb',
+            backgroundColor: 'rgba(37,99,235,0.08)',
+            borderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            tension: 0.3,
+            fill: false
+          },
+          {
+            label: 'Lazada',
+            data: [0.0, 159852.0, 305506.0, 435300.0, 641865.0, 2087926.0, 721645.0, 1261594.0, 435747.0, 0.0, 242704.0, 216740.0, 148200.0, 65634.0, 333430.0, 351094.0, 445196.0, 0.0, 48705.0, 252700.0, 0.0, 0.0, 349568.0, 0.0, 1060470.0, 185695.0, 621331.0, 0.0],
+            borderColor: '#f97316',
+            backgroundColor: 'rgba(249,115,22,0.08)',
+            borderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            tension: 0.3,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { font: { size: 11, family: 'Inter' }, padding: 14, color: '#5a6478' }
+          },
+          tooltip: {
+            callbacks: {
+              label: ctx => ' ' + ctx.dataset.label + ': ' + fmt(ctx.parsed.y),
+              footer: items => 'Total: ' + fmt(items.reduce((s, i) => s + i.parsed.y, 0))
+            }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { font: { size: 11 }, color: '#1a1d2e' },
+            grid: { display: false }
+          },
+          y: {
+            ticks: {
+              callback: v => 'Rp ' + (v / 1e6).toFixed(0) + 'M',
+              font: { size: 11 },
+              color: '#5a6478'
+            },
+            grid: { color: 'rgba(0,0,0,0.06)' }
+          }
+        }
+      }
+    });
+  })();
+
+
+
+  // Category GMV Pie Chart
+  (function() {
+    const ctx = document.getElementById('categoryPie');
+    if (!ctx) return;
+    const fmt = v => 'Rp ' + (v / 1e6).toFixed(1) + 'M';
+    new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Women Shoes', 'Women Accessories', 'Women Bags', 'Others'],
+        datasets: [{
+          data: [
+            794389822.0, 
+            219821026.0, 
+            79828077.0, 
+            9503880.0
+          ],
+          backgroundColor: ['#6c63ff', '#ffd166', '#00d4aa', '#d0d7e3'],
+          borderWidth: 2,
+          borderColor: '#ffffff'
+        }]
+      },
+      options: {
+        responsive: true,
+        cutout: '58%',
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { font: { size: 11, family: 'Inter' }, padding: 12, color: '#5a6478' }
+          },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                const pct = (ctx.parsed / total * 100).toFixed(1);
+                return ' ' + fmt(ctx.parsed) + ' (' + pct + '%)';
+              }
+            }
+          }
+        }
+      }
+    });
+  })();
+
+  // Feature Channel pie charts
+  (function() {
+    var fmtM = function(v) { return 'Rp ' + (v/1e6).toFixed(1) + 'M'; };
+    var doughnutOpts = function(labels, data, colors) {
+      return {
+        type: 'doughnut',
+        data: {
+          labels: labels,
+          datasets: [{ data: data, backgroundColor: colors, borderWidth: 2, borderColor: '#fff', hoverOffset: 6 }]
+        },
+        options: {
+          responsive: false,
+          cutout: '62%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  var total = ctx.dataset.data.reduce(function(a,b){return a+b;},0);
+                  return ' ' + fmtM(ctx.parsed) + ' (' + (ctx.parsed/total*100).toFixed(1) + '%)';
+                }
+              }
+            }
+          }
+        }
+      };
+    };
+
+    var ctxCT = document.getElementById('chartFvContent');
+    if (ctxCT) {
+      new Chart(ctxCT, doughnutOpts(
+        ['Livestream', 'Short Video', 'Product Card'],
+        [50316725.0, 151710705.0, 125018448.0],
+        ['#69c9d0', '#6c63ff', '#ffd166']
+      ));
+    }
+
+    var ctxOS = document.getElementById('chartFvSource');
+    if (ctxOS) {
+      new Chart(ctxOS, doughnutOpts(
+        ['Seller', 'Creator'],
+        [95406995.0, 231638883.0],
+        ['#ff6b6b', '#69c9d0']
+      ));
+    }
+  })();
+
+  function togglePID(id) {
+    var rows = document.querySelectorAll('tr[data-pid-group="' + id + '"]');
+    var arrow = document.getElementById('pid-arrow-' + id);
+    var isOpen = rows.length > 0 && rows[0].style.display !== 'none';
+    for (var i = 0; i < rows.length; i++) { rows[i].style.display = isOpen ? 'none' : ''; }
+    if (arrow) arrow.style.transform = isOpen ? '' : 'rotate(90deg)';
+  }
+</script>
+
+</body>
+</html>
